@@ -1,0 +1,515 @@
+---
+import EditorPreview from "../EditorPreview";
+---
+
+<section data-no-reveal class="relative overflow-hidden bg-surface pt-20 md:pt-32" aria-labelledby="lp-hero-h">
+	<div class="pointer-events-none absolute inset-x-0 top-0 h-[880px] select-none" aria-hidden="true">
+		<div class="absolute inset-0 text-ink/15 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_90%_75%_at_50%_30%,black_40%,transparent_85%)]"></div>
+		<div class="motion-parallax relative h-full w-full">
+			<div class="motion-float [--delay:0ms] absolute left-4 top-[384px] hidden w-[196px] origin-top-left -rotate-6 scale-[0.7] lg:block xl:left-[3%] xl:scale-90 min-[1400px]:scale-100">
+				<div class="relative flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 shadow-pop">
+					<div class="flex items-center justify-between">
+						<span class="h-1.5 w-8 rounded-full bg-ink"></span>
+						<span class="flex gap-1">
+							<span class="h-1 w-4 rounded-full bg-field"></span>
+							<span class="h-1 w-4 rounded-full bg-field"></span>
+							<span class="h-1 w-4 rounded-full bg-field"></span>
+						</span>
+					</div>
+					<span class="mt-2 h-2.5 w-5/6 rounded-full bg-ink"></span>
+					<span class="h-2.5 w-1/2 rounded-full bg-ink"></span>
+					<span class="h-1.5 w-3/4 rounded-full bg-field"></span>
+					<span class="mt-1 h-4 w-16 rounded-full bg-blue-hover"></span>
+					<div class="mt-1 grid grid-cols-3 gap-1.5">
+						<span class="h-10 rounded-md bg-stage"></span>
+						<span class="h-10 rounded-md bg-stage"></span>
+						<span class="h-10 rounded-md bg-stage"></span>
+					</div>
+					<div class="absolute -inset-1.5 rounded-2xl border-[1.5px] border-blue">
+						<span class="absolute -left-1 -top-1 size-2 border border-blue bg-surface"></span>
+						<span class="absolute -right-1 -top-1 size-2 border border-blue bg-surface"></span>
+						<span class="absolute -bottom-1 -left-1 size-2 border border-blue bg-surface"></span>
+						<span class="absolute -bottom-1 -right-1 size-2 border border-blue bg-surface"></span>
+					</div>
+				</div>
+				<span class="mx-auto mt-4 block w-fit rounded bg-blue-hover px-1.5 py-0.5 text-caption font-medium tabular-nums text-on-accent">
+					1440 × 900
+				</span>
+			</div>
+			<div class="motion-roam [--delay:0ms] absolute left-4 top-8 flex items-start lg:left-[4%] lg:top-[336px] xl:left-[12%]">
+				<svg class="size-5 fill-blue-hover stroke-surface md:size-6" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+					<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
+				</svg>
+				<span class="mt-4 -ml-1 whitespace-nowrap rounded-full bg-blue-hover px-2 py-0.5 text-caption font-semibold text-on-accent shadow-pop md:text-xs">
+					Claude Code
+				</span>
+			</div>
+			<div class="motion-float [--delay:-2s] absolute right-[4%] top-[64px] hidden rotate-3 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-label shadow-pop lg:flex xl:right-[8%]">
+				<svg
+					class="size-3.5 text-ink-muted"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="1.7"
+					viewBox="0 0 24 24"
+				>
+					<rect height="15" rx="2.5" width="17" x="3.5" y="4.5"></rect>
+					<path d="M3.5 9.5h17"></path>
+				</svg>
+				<span class="font-medium text-ink">Hero</span>
+				<span class="text-ink-muted">section</span>
+			</div>
+			<div class="motion-float [--delay:-4s] absolute right-[4%] top-[400px] hidden -rotate-2 items-center xl:flex">
+				<span class="h-14 w-[72px] rounded-md border border-line bg-surface shadow-pop"></span>
+				<div class="relative flex w-10 items-center">
+					<span class="h-2.5 w-px bg-redline"></span>
+					<span class="h-px flex-1 bg-redline"></span>
+					<span class="h-2.5 w-px bg-redline"></span>
+					<span class="absolute left-1/2 top-3 -translate-x-1/2 rounded bg-redline px-1 font-mono text-caption font-semibold text-night">40</span>
+				</div>
+				<span class="h-14 w-[72px] rounded-md border-2 border-blue bg-surface shadow-pop"></span>
+			</div>
+			<div class="motion-roam [--delay:-3s] absolute right-4 top-3 flex items-start lg:right-[6%] lg:top-[520px] xl:right-[10%]">
+				<svg class="size-5 fill-component stroke-surface md:size-6" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+					<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
+				</svg>
+				<span class="mt-4 -ml-1 whitespace-nowrap rounded-full bg-component px-2 py-0.5 text-caption font-semibold text-on-accent shadow-pop dark:text-night md:text-xs">
+					Codex
+				</span>
+			</div>
+			<div class="motion-float [--delay:-1s] absolute right-[3%] top-[640px] hidden items-center gap-2 rounded-2xl rounded-bl-sm border border-line bg-surface py-1.5 pl-1.5 pr-3.5 shadow-pop lg:flex xl:right-[5%]">
+				<span class="grid size-6 place-items-center rounded-full bg-lime text-caption font-semibold text-night">L</span>
+				<span class="text-label text-ink">Tighter spacing?</span>
+			</div>
+			<div class="motion-float [--delay:-5s] absolute left-[4%] top-[664px] hidden rotate-[-4deg] items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-1.5 pr-3 shadow-pop lg:flex xl:left-[7%]">
+				<span class="flex -space-x-1.5">
+					<span class="size-6 rounded-full bg-blue-hover ring-2 ring-surface"></span>
+					<span class="size-6 rounded-full bg-lime ring-2 ring-surface"></span>
+					<span class="size-6 rounded-full bg-ink ring-2 ring-surface"></span>
+				</span>
+				<span class="text-label font-medium text-ink">Brand</span>
+			</div>
+		</div>
+	</div>
+	<div class="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-5 text-center md:px-6">
+		<a
+			class="motion-enter [--delay:0ms] inline-flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3 text-sm text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink"
+			href="https://github.com/Luca-Sordetti/esquo/releases"
+		>
+			<span class="rounded-full bg-bubble px-2 py-0.5 text-xs font-medium text-selected-ink">New</span>
+			<span>Parallel agents on one canvas</span>
+			<svg
+				class="size-4"
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				stroke-width="1.7"
+				viewBox="0 0 24 24"
+			>
+				<path d="m9.5 6 6 6-6 6"></path>
+			</svg>
+		</a>
+		<h1 class="motion-enter [--delay:80ms] mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-7xl">
+			Design real interfaces with the agent you already use
+		</h1>
+		<p class="motion-enter [--delay:160ms] mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted text-pretty md:text-xl">
+			A free desktop canvas where Claude Code, Codex, opencode or Gemini build and edit real HTML and Tailwind screens, live, on your machine.
+		</p>
+		<form class="motion-enter [--delay:240ms] mt-10 w-full max-w-2xl text-left" action="#download" aria-label="Try a prompt">
+			<div class="flex flex-col gap-3 rounded-composer border border-field bg-surface p-3 shadow-pop transition-[border-color,box-shadow] duration-150 ease-out focus-within:border-blue focus-within:ring-4 focus-within:ring-blue/15 md:p-4">
+				<textarea
+					class="w-full resize-none bg-transparent px-2 pt-1 text-base leading-relaxed text-ink outline-none placeholder:text-ink-muted md:text-lg"
+					aria-label="Describe a screen"
+					name="prompt"
+					placeholder="Describe a screen…"
+					rows="2"
+				>A landing page for a neighbourhood coffee roaster, warm and minimal</textarea>
+				<div class="flex items-end gap-3">
+					<div class="min-w-0 flex-1" aria-label="What are you designing?" role="radiogroup">
+						<div class="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] md:flex-wrap">
+							<label class="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line px-3.5 text-sm font-medium text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink has-checked:border-transparent has-checked:bg-selected has-checked:text-selected-ink has-focus-visible:outline-2 has-focus-visible:outline-blue">
+								<input class="sr-only" checked name="kind" type="radio" value="website" />
+								<svg
+									class="size-4"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<rect height="15" rx="3" width="18" x="3" y="4.5"></rect>
+									<path d="M3 9h18"></path>
+								</svg>
+								<span>Website</span>
+							</label>
+							<label class="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line px-3.5 text-sm font-medium text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink has-checked:border-transparent has-checked:bg-selected has-checked:text-selected-ink has-focus-visible:outline-2 has-focus-visible:outline-blue">
+								<input class="sr-only" name="kind" type="radio" value="mobile" />
+								<svg
+									class="size-4"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<rect height="18" rx="3" width="10" x="7" y="3"></rect>
+									<path d="M11 18h2"></path>
+								</svg>
+								<span>Mobile app</span>
+							</label>
+							<label class="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line px-3.5 text-sm font-medium text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink has-checked:border-transparent has-checked:bg-selected has-checked:text-selected-ink has-focus-visible:outline-2 has-focus-visible:outline-blue">
+								<input class="sr-only" name="kind" type="radio" value="slides" />
+								<svg
+									class="size-4"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<rect height="12" rx="2.5" width="18" x="3" y="4.5"></rect>
+									<path d="M12 16.5v3M8.5 19.5h7"></path>
+								</svg>
+								<span>Slides</span>
+							</label>
+							<label class="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line px-3.5 text-sm font-medium text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink has-checked:border-transparent has-checked:bg-selected has-checked:text-selected-ink has-focus-visible:outline-2 has-focus-visible:outline-blue">
+								<input class="sr-only" name="kind" type="radio" value="design-system" />
+								<svg
+									class="size-4"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<rect height="7" rx="2" width="7" x="4" y="4"></rect>
+									<rect height="7" rx="2" width="7" x="13" y="4"></rect>
+									<rect height="7" rx="2" width="7" x="4" y="13"></rect>
+									<circle cx="16.5" cy="16.5" r="3.5"></circle>
+								</svg>
+								<span>Design system</span>
+							</label>
+						</div>
+					</div>
+					<button
+						class="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-blue-hover px-3 text-sm font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue md:px-4"
+						aria-label="Create"
+						type="submit"
+					>
+						<span class="hidden md:inline">Create</span>
+						<svg
+							class="size-5"
+							aria-hidden="true"
+							fill="none"
+							stroke="currentColor"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							viewBox="0 0 24 24"
+						>
+							<path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+			<p class="mt-3 text-center text-sm text-ink-muted">Create opens the app with your prompt ready. Free, no account.</p>
+		</form>
+		<div class="motion-enter [--delay:320ms] mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+			<a
+				class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+				href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+			>
+				<svg
+					class="size-5"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="1.7"
+					viewBox="0 0 24 24"
+				>
+					<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
+				</svg>
+				<span>Download for macOS</span>
+			</a>
+			<a
+				class="inline-flex h-12 items-center justify-center rounded-full border border-field bg-surface px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+				href="https://github.com/Luca-Sordetti/esquo"
+			>
+				View on GitHub
+			</a>
+		</div>
+		<p class="motion-enter [--delay:380ms] mt-5 text-sm text-ink-muted">
+			<a
+				class="rounded-sm font-medium text-ink underline underline-offset-2 transition-colors duration-150 hover:text-selected-ink focus-visible:outline-2 focus-visible:outline-blue"
+				href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+			>
+				Also for Windows
+			</a>
+			<span> · Free and open source · No account or API key</span>
+		</p>
+	</div>
+	<div class="motion-enter [--delay:460ms] relative z-10 mt-12 md:mt-16">
+		<div class="relative mx-auto max-w-6xl px-5 pb-16 md:px-6 md:pb-24">
+			<EditorPreview client:load>
+				<figure
+					class="motion-rise overflow-hidden rounded-window border border-line bg-surface shadow-dialog"
+					aria-label="The Esquo editor: chat with the agent on the left, the live canvas in the middle and layers on the right."
+					role="img"
+				>
+					<div class="flex h-11 items-center gap-3 border-b border-line px-4" aria-hidden="true">
+						<div class="flex items-center gap-2">
+							<span class="size-3 rounded-full bg-danger"></span>
+							<span class="size-3 rounded-full bg-warning"></span>
+							<span class="size-3 rounded-full bg-success"></span>
+						</div>
+						<div class="ml-2 flex min-w-0 items-center gap-1 md:ml-57">
+							<span class="flex h-7 items-center gap-2 rounded-lg bg-hover pl-2 pr-3 text-xs font-medium text-ink">
+								<img class="size-3.5 rounded-sm object-cover" alt="" height="14" src="/images/canvas.webp" width="14" />
+								<span>Acme website</span>
+							</span>
+							<span class="hidden h-7 items-center px-3 text-xs text-ink-muted sm:flex">Pulse analytics</span>
+						</div>
+						<div class="ml-auto flex items-center gap-3 text-ink-muted">
+							<svg
+								class="size-4"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.7"
+								viewBox="0 0 24 24"
+							>
+								<path d="M7.5 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9 4.74a1 1 0 0 0-1.5.86z"></path>
+							</svg>
+							<svg
+								class="hidden size-4 sm:block"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.7"
+								viewBox="0 0 24 24"
+							>
+								<rect height="18" rx="3" width="10" x="7" y="3"></rect>
+								<path d="M11 18h2"></path>
+							</svg>
+							<svg
+								class="size-4"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.7"
+								viewBox="0 0 24 24"
+							>
+								<path d="M12 3.5v11M8 7.5l4-4 4 4M8 10.5H6.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5.5a2 2 0 0 0-2-2H16"></path>
+							</svg>
+						</div>
+					</div>
+					<div class="flex h-[440px] md:h-[600px]">
+						<div class="hidden w-14 shrink-0 flex-col items-center gap-2 border-r border-line py-3 text-ink-muted md:flex" aria-hidden="true">
+							<span class="grid size-9 place-items-center rounded-xl">
+								<svg
+									class="size-5"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M4 10.3a1.5 1.5 0 0 1 .58-1.18l6.5-5.06a1.5 1.5 0 0 1 1.84 0l6.5 5.06A1.5 1.5 0 0 1 20 10.3v8.2a2 2 0 0 1-2 2h-3.5v-5a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v5H6a2 2 0 0 1-2-2z"></path>
+								</svg>
+							</span>
+							<span class="grid size-9 place-items-center rounded-xl bg-hover text-ink">
+								<svg
+									class="size-5"
+									fill="currentColor"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M12 4.5c4.7 0 8.5 3.13 8.5 7s-3.8 7-8.5 7c-1 0-1.97-.14-2.86-.4L4.5 19.5l1.3-3.5C4.68 14.8 3.5 13.2 3.5 11.5c0-3.87 3.8-7 8.5-7z"></path>
+								</svg>
+							</span>
+							<span class="grid size-9 place-items-center rounded-xl">
+								<svg
+									class="size-5"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M12 3.5c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5 3.9-.4 6.1-2.6 6.5-6.5z"></path>
+								</svg>
+							</span>
+							<span class="grid size-9 place-items-center rounded-xl">
+								<svg
+									class="size-5"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M12 6.5C10.5 5.2 8.3 4.5 4.5 4.5v14c3.8 0 6 .7 7.5 2 1.5-1.3 3.7-2 7.5-2v-14c-3.8 0-6 .7-7.5 2zM12 6.5v14"></path>
+								</svg>
+							</span>
+						</div>
+						<div class="hidden w-[300px] shrink-0 flex-col border-r border-line md:flex">
+							<div class="flex flex-1 flex-col gap-5 overflow-hidden px-5 pt-5 text-left text-sm">
+								<p class="ml-auto max-w-[230px] rounded-2xl bg-bubble px-3.5 py-2.5 leading-relaxed text-ink">
+									Make the hero more compact and add the plans below
+								</p>
+								<div class="flex items-center gap-1.5 text-xs text-ink-muted">
+									<span>Worked for 49s</span>
+									<svg
+										class="size-3.5"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m9.5 6 6 6-6 6"></path>
+									</svg>
+								</div>
+								<p class="leading-relaxed text-ink">
+									I cut the hero to 560px and moved the CTA above the fold. Below it there are now three plans: Starter, Roastery and
+									Wholesale, with the middle one highlighted.
+								</p>
+								<ul class="flex flex-col gap-1.5 text-xs text-ink-muted">
+									<li class="flex items-center gap-2">
+										<span class="size-1.5 rounded-full bg-success"></span>
+										<span>Edited Hero · Home</span>
+									</li>
+									<li class="flex items-center gap-2">
+										<span class="size-1.5 rounded-full bg-success"></span>
+										<span>Added Pricing · Home</span>
+									</li>
+								</ul>
+							</div>
+							<div class="p-3">
+								<div class="flex flex-col gap-3 rounded-composer border border-line p-3 text-left shadow-pop">
+									<span class="px-1 text-sm text-ink-muted">Ask for changes…</span>
+									<div class="flex items-center justify-between">
+										<span class="flex items-center gap-1 text-xs text-ink-muted">Claude Code · Opus</span>
+										<span class="grid size-7 place-items-center rounded-full bg-blue-hover text-on-accent">
+											<svg
+												class="size-4"
+												aria-hidden="true"
+												fill="none"
+												stroke="currentColor"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												viewBox="0 0 24 24"
+											>
+												<path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"></path>
+											</svg>
+										</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="relative min-w-0 flex-1 overflow-hidden bg-stage">
+							<p class="absolute left-6 top-5 text-xs font-medium text-ink md:left-10 md:top-6">Home</p>
+							<div class="absolute left-6 right-6 top-11 overflow-hidden rounded-md bg-surface shadow-pop md:left-10 md:right-10 md:top-12">
+								<img
+									class="block h-[360px] w-full object-cover object-top md:h-[520px]"
+									alt="A coffee roastery landing page being designed on the canvas"
+									height="560"
+									src="/images/canvas.webp"
+									width="800"
+								/>
+								<div class="pointer-events-none absolute inset-x-0 top-0 h-[46%] outline-2 -outline-offset-2 outline-blue" aria-hidden="true">
+									<span class="absolute -top-px left-0 rounded-br-md bg-blue-hover px-1.5 py-0.5 text-caption font-medium text-on-accent">
+										Hero
+									</span>
+								</div>
+							</div>
+							<div
+								class="motion-roam [--delay:-6s] pointer-events-none absolute left-[58%] top-[44%] flex items-start gap-0.5"
+								aria-hidden="true"
+							>
+								<svg
+									class="size-5 text-ink drop-shadow"
+									fill="currentColor"
+									stroke="white"
+									stroke-linejoin="round"
+									stroke-width="1.5"
+									viewBox="0 0 24 24"
+								>
+									<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
+								</svg>
+								<span class="mt-4 rounded-full bg-lime px-2 py-0.5 text-xs font-semibold text-night shadow-pop">Agent</span>
+							</div>
+						</div>
+						<div class="hidden w-[232px] shrink-0 flex-col border-l border-line text-left lg:flex" aria-hidden="true">
+							<div class="flex gap-1 border-b border-line p-2 text-xs">
+								<span class="rounded-lg bg-hover px-2.5 py-1.5 font-medium text-ink">Layers</span>
+								<span class="px-2.5 py-1.5 text-ink-muted">Design</span>
+								<span class="px-2.5 py-1.5 text-ink-muted">Inspect</span>
+							</div>
+							<ul class="flex flex-col p-2 text-label">
+								<li class="flex h-8 items-center gap-2 rounded-md px-2 text-ink">
+									<span class="size-3.5 rounded-sm border border-ink-muted"></span>
+									<span class="font-medium">Home</span>
+								</li>
+								<li class="flex h-8 items-center gap-2 rounded-md px-2 text-ink-muted">
+									<span class="ml-4 text-component">◇</span>
+									<span>Nav</span>
+								</li>
+								<li class="flex h-8 items-center gap-2 rounded-md bg-selected px-2 font-medium text-selected-ink">
+									<span class="ml-4 size-3 rounded-sm border border-selected-ink"></span>
+									<span>Hero</span>
+								</li>
+								<li class="flex h-8 items-center gap-2 rounded-md px-2 text-ink-muted">
+									<span class="ml-4 size-3 rounded-sm border border-ink-muted"></span>
+									<span>Pricing</span>
+									<span class="ml-auto rounded bg-lime px-1.5 text-caption font-medium text-night">New</span>
+								</li>
+								<li class="flex h-8 items-center gap-2 rounded-md px-2 text-ink-muted">
+									<span class="ml-4 size-3 rounded-sm border border-ink-muted"></span>
+									<span>Story</span>
+								</li>
+								<li class="flex h-8 items-center gap-2 rounded-md px-2 text-ink-muted">
+									<span class="ml-4 text-component">◇</span>
+									<span>Footer</span>
+								</li>
+								<li class="mt-2 flex h-8 items-center gap-2 rounded-md px-2 text-ink">
+									<span class="size-3.5 rounded-sm border border-ink-muted"></span>
+									<span class="font-medium">Menu</span>
+								</li>
+								<li class="flex h-8 items-center gap-2 rounded-md px-2 text-ink">
+									<span class="size-3.5 rounded-sm border border-ink-muted"></span>
+									<span class="font-medium">Checkout</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</figure>
+			</EditorPreview>
+		</div>
+	</div>
+</section>

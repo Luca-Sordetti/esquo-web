@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+		<script is:inline>
+			const scheme = matchMedia("(prefers-color-scheme: dark)");
+			const apply = () => document.documentElement.classList.toggle("dark", scheme.matches);
+			apply();
+			scheme.addEventListener("change", apply);
+			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+		</script>
+	</head>
+	<body>
+		<slot />
+		<script>
+			import "../scripts/motion";
+		</script>
+	</body>
+</html>

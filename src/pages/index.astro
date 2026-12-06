@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/sections/Hero.astro";
+import Proof from "../components/sections/Proof.astro";
+import How from "../components/sections/How.astro";
+import Agents from "../components/sections/Agents.astro";
+import Features from "../components/sections/Features.astro";
+import Expect from "../components/sections/Expect.astro";
+import Ship from "../components/sections/Ship.astro";
+import Faq from "../components/sections/Faq.astro";
+import Get from "../components/sections/Get.astro";
+---
+
+<Layout
+	title="Esquo · Design real interfaces with the agent you already use"
+	description="A free desktop canvas where Claude Code, Codex, opencode or Gemini build and edit real HTML and Tailwind screens, live, on your machine."
+>
+	<div class="flex w-full flex-col bg-surface font-ui text-ink antialiased">
+		<Nav />
+		<main class="flex flex-col">
+			<Hero />
+			<Proof />
+			<How />
+			<Agents />
+			<Features />
+			<Expect />
+			<Ship />
+			<Faq />
+			<Get />
+		</main>
+		<Footer />
+	</div>
+</Layout>

@@ -1,0 +1,21 @@
+---
+interface Props {
+	size?: "sm" | "md" | "lg";
+}
+
+const { size = "sm" } = Astro.props;
+---
+
+<span
+	class="inline-block whitespace-nowrap font-ui font-semibold leading-none tracking-[-0.02em] text-xl data-[size=md]:text-2xl data-[size=lg]:text-5xl"
+	data-size={size}
+	aria-label="Esquo"
+	role="img"
+>
+	<span>esqu</span>
+	<svg class="ml-[0.02em] inline-block h-[0.86em] w-[0.78em] overflow-visible align-[-0.24em]" aria-hidden="true" fill="none" viewBox="0 0 78 86">
+		<path d="M12.75 11.5H54.25M12.75 58H52.5M10 14.25V55.75M56.5 14.25V54" stroke="currentColor" stroke-width="8.5"></path>
+		<path d="M0.5 2h11v11h-11zM55 2h11v11h-11zM0.5 56.5h11v11h-11z" stroke="currentColor" stroke-width="3.5"></path>
+		<path d="M60.5 62L61.5 77L65.5 73L69.5 79L72.5 77L68.5 71.5L74 71Z" fill="currentColor"></path>
+	</svg>
+</span>

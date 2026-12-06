@@ -1,0 +1,1813 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Esquo vs other AI design tools" description="How Esquo compares with hosted AI design tools: price, agents, output and where your work lives.">
+	<div class="flex min-h-screen w-full flex-col bg-surface font-ui text-ink antialiased">
+		<Nav />
+		<main class="flex flex-col">
+			<section class="py-16 md:py-24" aria-labelledby="cp-h1">
+				<div class="mx-auto flex max-w-6xl flex-col items-center px-5 text-center md:px-6">
+					<p class="text-sm font-medium text-selected-ink">Compare</p>
+					<h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance md:text-6xl">How Esquo compares</h1>
+					<p class="mt-5 max-w-2xl text-lg leading-8 text-ink-muted text-pretty">
+						Other AI design tools are hosted, need an account and meter every prompt. Esquo is free, open source and runs on the CLI you already pay
+						for.
+					</p>
+					<div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+						<a
+							class="flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+							href="#"
+						>
+							<svg
+								class="size-4.5"
+								aria-hidden="true"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.9"
+								viewBox="0 0 24 24"
+							>
+								<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
+							</svg>
+							<span>Download for macOS</span>
+						</a>
+						<a
+							class="flex h-12 items-center justify-center rounded-full border border-line px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
+							href="https://github.com/Luca-Sordetti/esquo"
+						>
+							View on GitHub
+						</a>
+					</div>
+					<p class="mt-6 text-sm text-ink-muted">A general comparison by kind of tool, as of December 2026. Corrections welcome on GitHub.</p>
+				</div>
+			</section>
+			<section class="pb-16 md:pb-24" aria-labelledby="cp-glance-h">
+				<div class="mx-auto max-w-6xl px-5 md:px-6">
+					<h2 class="sr-only">At a glance</h2>
+					<div class="grid gap-5 md:grid-cols-2">
+						<article class="flex flex-col rounded-2xl border-2 border-blue bg-surface p-6 md:p-8">
+							<h3 class="text-xl font-semibold tracking-tight">Choose Esquo if…</h3>
+							<ul class="mt-5 flex flex-col gap-3 text-base leading-7 text-ink">
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>you want it free, with no usage metering from us</span>
+								</li>
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>your designs should be real HTML and Tailwind</span>
+								</li>
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>you already use Claude Code, Codex, opencode or Gemini</span>
+								</li>
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>you want local files and no account</span>
+								</li>
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>you care about accessibility checks and an agent that learns your taste</span>
+								</li>
+							</ul>
+						</article>
+						<article class="flex flex-col rounded-2xl border border-line bg-surface p-6 md:p-8">
+							<h3 class="text-xl font-semibold tracking-tight">Another tool may fit better if…</h3>
+							<ul class="mt-5 flex flex-col gap-3 text-base leading-7 text-ink">
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>you need a browser-only tool with nothing to install</span>
+								</li>
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>you need vector illustration and drawing tools</span>
+								</li>
+								<li class="flex gap-3">
+									<svg
+										class="mt-1.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>your team already runs on a shared library workflow</span>
+								</li>
+							</ul>
+						</article>
+					</div>
+				</div>
+			</section>
+			<section class="border-t border-line py-16 md:py-24" aria-labelledby="cp-table-h">
+				<div class="mx-auto max-w-6xl px-5 md:px-6">
+					<h2 class="text-3xl font-semibold tracking-tight text-balance md:text-5xl">Feature by feature</h2>
+					<p class="mt-4 max-w-xl text-base leading-7 text-ink-muted">
+						We compare by kind of tool rather than by brand, because each category tends to work the same way. Individual products vary, so read the
+						other columns as “usually”.
+					</p>
+					<div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+						<span class="flex items-center gap-1.5">
+							<svg
+								class="size-4.5 text-success"
+								aria-hidden="true"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.7"
+								viewBox="0 0 24 24"
+							>
+								<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+							</svg>
+							<span>Yes</span>
+						</span>
+						<span class="flex items-center gap-1.5">
+							<svg class="size-4.5 text-warning" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+								<circle cx="12" cy="12" r="7.5"></circle>
+								<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+							</svg>
+							<span>Partly, varies or paid extra</span>
+						</span>
+						<span class="flex items-center gap-1.5">
+							<svg
+								class="size-4.5 text-ink-muted"
+								aria-hidden="true"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-width="1.7"
+								viewBox="0 0 24 24"
+							>
+								<path d="M7 12h10"></path>
+							</svg>
+							<span>No or rarely</span>
+						</span>
+					</div>
+					<div class="mt-10" aria-label="Esquo compared with other kinds of design tools" role="table">
+						<div
+							class="sticky top-16 z-10 hidden grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] items-end gap-4 border-b border-line bg-surface py-4 md:grid"
+							role="row"
+						>
+							<span class="pb-2 text-sm font-medium text-ink-muted" role="columnheader">
+								Feature
+							</span>
+							<span class="rounded-lg bg-selected px-3 py-2 text-base font-semibold text-selected-ink" role="columnheader">
+								Esquo
+							</span>
+							<span class="pb-2 text-ui font-semibold leading-5" role="columnheader">
+								Hosted AI design canvases
+							</span>
+							<span class="pb-2 text-ui font-semibold leading-5" role="columnheader">
+								AI app builders
+							</span>
+							<span class="pb-2 text-ui font-semibold leading-5" role="columnheader">
+								Classic design tools
+							</span>
+						</div>
+						<div aria-labelledby="cpg-a" role="rowgroup">
+							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-a">
+								Price and access
+							</h3>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Price
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Free, no paid tier</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Monthly plans, small free tier</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Credit-based plans</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Per editor seat, AI often extra</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Account
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">None, and no API key</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Required</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Required</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Required</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Open source
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Yes, MIT licence</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Usually not</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Usually not</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Usually not</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Where files live
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Local .uidesign files you own</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">In their cloud</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">In their cloud, code exportable</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Mostly in their cloud</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Platforms
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">macOS (Apple Silicon) and Windows</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Web, often desktop too</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Web</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Web and desktop</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div aria-labelledby="cpg-b" role="rowgroup">
+							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-b">
+								AI
+							</h3>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Which agent or model
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Your own CLI: Claude Code, Codex, opencode or Gemini</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Their hosted models</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Their hosted models</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Built-in assistant, varies</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Usage limits
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">None from us; your CLI plan applies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Agent or credit limits per plan</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Credits per prompt</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">AI credits, often a paid add-on</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Parallel agents
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">A lead agent plus up to 5 workers</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Varies by plan</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Usually one at a time</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Rarely</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Learns your taste
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">References and memories you approve</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Varies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Usually not</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Usually not</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div aria-labelledby="cpg-c" role="rowgroup">
+							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-c">
+								Canvas
+							</h3>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Output
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Real HTML and Tailwind on an infinite canvas</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Vectors or their own format</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">App code, no layer canvas</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Vectors, not code</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Responsive mobile view
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">A 390 px view next to every web screen</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Varies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Preview at phone size</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Drawn by hand, per breakpoint</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Components and tokens
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Typed props, overrides, tokens with dark values</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Often supported</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Little design control</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Mature team libraries</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Accessibility checks
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Accessibility and consistency checks, fixed by the agent</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Varies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Varies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Often through plugins</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Prototype and phone preview
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Linked screens, browser preview, phone via QR</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Varies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Live app preview</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Prototypes and phone apps</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div aria-labelledby="cpg-d" role="rowgroup">
+							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-d">
+								In and out
+							</h3>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Imports
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Figma .fig, live URL, brand kit, codebase, screenshot</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Often Figma files or images</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Screenshots, sometimes Figma</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Images and their own files</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Export to code
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">React, Vue or HTML with Tailwind</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Varies, often through add-ons</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Full app code</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Inspect panel, code through plugins</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Store screenshots and translations
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">App Store and Google Play sizes, translations with RTL</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Rarely</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-ink-muted"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="M7 12h10"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Rarely</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">By hand or through plugins</span>
+									</div>
+								</div>
+							</div>
+							<div class="grid gap-1 py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
+								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
+									Share link and live collaboration
+								</span>
+								<div class="flex items-start gap-2 rounded-lg bg-selected px-3 py-2.5" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-selected-ink md:hidden">UI Designer</span>
+										<span class="text-ui leading-6 text-ink">Public link, invite code for real-time editing</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Hosted AI design canvases</span>
+										<span class="text-ui leading-6 text-ink">Usually</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-warning"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<circle cx="12" cy="12" r="7.5"></circle>
+										<path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">AI app builders</span>
+										<span class="text-ui leading-6 text-ink">Share links, collaboration varies</span>
+									</div>
+								</div>
+								<div class="flex items-start gap-2 px-3 py-2.5 md:px-0" role="cell">
+									<svg
+										class="mt-0.5 size-4.5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.7"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<div class="flex min-w-0 flex-col">
+										<span class="text-caption font-medium text-ink-muted md:hidden">Classic design tools</span>
+										<span class="text-ui leading-6 text-ink">Mature multiplayer</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="bg-hover py-16 md:py-24" aria-labelledby="cp-pricing-h">
+				<div class="mx-auto max-w-6xl px-5 md:px-6">
+					<h2 class="text-3xl font-semibold tracking-tight text-balance md:text-5xl">What it costs</h2>
+					<p class="mt-4 max-w-xl text-base leading-7 text-ink">Esquo has no plans or credits. Other tools usually charge in one of three ways.</p>
+					<div class="mt-10 grid gap-5 lg:grid-cols-[1fr_2fr]">
+						<article class="flex flex-col rounded-2xl border-2 border-blue bg-surface p-6 md:p-8">
+							<h3 class="text-lg font-semibold">Esquo</h3>
+							<p class="mt-4 flex items-baseline gap-2">
+								<span class="text-5xl font-semibold tracking-tight">$0</span>
+								<span class="text-base text-ink-muted">Free, forever · MIT</span>
+							</p>
+							<ul class="mt-6 flex flex-col gap-3 text-ui text-ink">
+								<li class="flex gap-2.5">
+									<svg
+										class="size-5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>Every feature, no usage caps</span>
+								</li>
+								<li class="flex gap-2.5">
+									<svg
+										class="size-5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>Up to 6 agents at once</span>
+								</li>
+								<li class="flex gap-2.5">
+									<svg
+										class="size-5 shrink-0 text-success"
+										aria-hidden="true"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.9"
+										viewBox="0 0 24 24"
+									>
+										<path d="m5 12.5 4.5 4.5L19 7.5"></path>
+									</svg>
+									<span>Model usage billed by your own CLI plan</span>
+								</li>
+							</ul>
+							<a
+								class="mt-8 flex h-11 items-center justify-center rounded-full bg-blue-hover px-5 text-ui font-medium text-on-accent transition-[filter] duration-150 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+								style="margin-top: auto"
+								href="#"
+							>
+								Download for macOS
+							</a>
+						</article>
+						<article class="flex flex-col rounded-2xl border border-line bg-surface p-6 md:p-8">
+							<h3 class="text-lg font-semibold">Other tools</h3>
+							<ul class="mt-4 grid flex-1 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+								<li class="flex flex-col bg-surface p-5">
+									<span class="text-ui font-medium">Hosted AI design canvases</span>
+									<span class="mt-3 text-2xl font-semibold tracking-tight">Monthly plans</span>
+									<span class="mt-2 text-ui leading-6 text-ink-muted">
+										Priced per user, with agent or generation limits that grow with the plan.
+									</span>
+								</li>
+								<li class="flex flex-col bg-surface p-5">
+									<span class="text-ui font-medium">AI app builders</span>
+									<span class="mt-3 text-2xl font-semibold tracking-tight">Credits</span>
+									<span class="mt-2 text-ui leading-6 text-ink-muted">
+										Each prompt or edit spends credits; heavy weeks need a bigger pack.
+									</span>
+								</li>
+								<li class="flex flex-col bg-surface p-5">
+									<span class="text-ui font-medium">Classic design tools</span>
+									<span class="mt-3 text-2xl font-semibold tracking-tight">Per seat</span>
+									<span class="mt-2 text-ui leading-6 text-ink-muted">
+										A subscription per editor, with AI features often billed as an extra.
+									</span>
+								</li>
+							</ul>
+						</article>
+					</div>
+				</div>
+			</section>
+			<section class="py-16 md:py-24" aria-labelledby="cp-faq-h">
+				<div class="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[1fr_2fr] md:gap-16 md:px-6">
+					<h2 class="text-3xl font-semibold tracking-tight text-balance md:text-5xl">Questions</h2>
+					<div class="flex flex-col divide-y divide-line border-y border-line">
+						<details class="group py-5" open="">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium focus-visible:outline-2 focus-visible:outline-blue">
+								<span>Can I still use my current design tool?</span>
+								<svg
+									class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M12 5v14M5 12h14"></path>
+								</svg>
+							</summary>
+							<p class="mt-3 max-w-xl text-base leading-7 text-ink-muted">
+								Yes. Import a Figma .fig file to start from your existing work, and copy any frame back as SVG when you want to continue there.
+							</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium focus-visible:outline-2 focus-visible:outline-blue">
+								<span>What do I need to start?</span>
+								<svg
+									class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M12 5v14M5 12h14"></path>
+								</svg>
+							</summary>
+							<p class="mt-3 max-w-xl text-base leading-7 text-ink-muted">
+								The app, and one coding CLI you're already signed in to: Claude Code, Codex, opencode or Gemini. No account or API key for Esquo
+								itself.
+							</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium focus-visible:outline-2 focus-visible:outline-blue">
+								<span>Is it really free?</span>
+								<svg
+									class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-width="1.7"
+									viewBox="0 0 24 24"
+								>
+									<path d="M12 5v14M5 12h14"></path>
+								</svg>
+							</summary>
+							<p class="mt-3 max-w-xl text-base leading-7 text-ink-muted">
+								Yes. It's MIT licensed with no paid tier. The agent runs on your own CLI subscription, so model usage is billed there, not by
+								us.
+							</p>
+						</details>
+					</div>
+				</div>
+			</section>
+			<section class="pb-16 md:pb-24" aria-labelledby="cp-cta-h">
+				<div class="mx-auto max-w-6xl px-5 md:px-6">
+					<div class="flex flex-col items-center rounded-2xl bg-stage px-6 py-14 text-center md:py-20">
+						<h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">Try it with the agent you already have</h2>
+						<p class="mt-4 max-w-xl text-base leading-7 text-ink">Free and open source, for macOS and Windows. No account or API key.</p>
+						<a
+							class="mt-8 flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+							href="#"
+						>
+							<svg
+								class="size-4.5"
+								aria-hidden="true"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.9"
+								viewBox="0 0 24 24"
+							>
+								<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
+							</svg>
+							<span>Download for macOS</span>
+						</a>
+					</div>
+					<p class="mt-6 text-center text-caption text-ink-muted">
+						<span>General comparison as of December 2026. Corrections welcome on </span>
+						<a class="underline underline-offset-2 hover:text-ink" href="https://github.com/Luca-Sordetti/esquo">
+							GitHub
+						</a>
+						<span>.</span>
+					</p>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</div>
+</Layout>
