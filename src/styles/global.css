@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap");
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
@@ -30,9 +31,9 @@
 	--color-success: #16a34a;
 	--color-surface: #ffffff;
 	--color-warning: #d97706;
-	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-	--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-	--font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-ui: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 	--radius-2xl: 18px;
 	--radius-composer: 24px;
 	--radius-lg: 10px;
@@ -143,6 +144,26 @@ body {
 
 	.motion details[data-closing] summary svg {
 		rotate: 0deg;
+	}
+
+	.mobile-menu[open] > .menu-panel {
+		animation: menu-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+
+	.mobile-menu[open] .menu-item {
+		animation: enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(60ms + var(--i, 0) * 35ms) both;
+	}
+
+	.mobile-menu[data-closing] > .menu-panel {
+		animation: menu-out 180ms ease-in both;
+	}
+
+	@media (max-width: 63.99rem) {
+		.motion-cursor {
+			animation:
+				fade 900ms ease-out 500ms both,
+				float 6s ease-in-out var(--delay, 0s) infinite alternate;
+		}
 	}
 
 	.motion-dash {
@@ -284,6 +305,20 @@ body {
 	}
 }
 
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
+@keyframes menu-out {
+	to {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
 @keyframes dash {
 	to {
 		stroke-dashoffset: -12;
@@ -299,5 +334,15 @@ body {
 @keyframes rise {
 	from {
 		transform: perspective(1600px) rotateX(10deg) scale(0.94);
+	}
+}
+
+[data-idle] .motion-caret {
+	animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+	50% {
+		opacity: 0;
 	}
 }

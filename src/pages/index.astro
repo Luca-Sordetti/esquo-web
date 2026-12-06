@@ -11,11 +11,14 @@ import Expect from "../components/sections/Expect.astro";
 import Ship from "../components/sections/Ship.astro";
 import Faq from "../components/sections/Faq.astro";
 import Get from "../components/sections/Get.astro";
+import { homeFaq, faqSchema } from "../data/faq";
+import { application, description, organization, website } from "../data/schema";
 ---
 
 <Layout
 	title="Esquo · Design real interfaces with the agent you already use"
-	description="A free desktop canvas where Claude Code, Codex, opencode or Gemini build and edit real HTML and Tailwind screens, live, on your machine."
+	description={description}
+	schema={[organization, website, application, faqSchema(homeFaq)]}
 >
 	<div class="flex w-full flex-col bg-surface font-ui text-ink antialiased">
 		<Nav />

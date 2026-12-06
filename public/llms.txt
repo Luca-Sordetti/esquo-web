@@ -1,0 +1,24 @@
+# Esquo
+
+> Esquo is a free, open source (MIT) desktop design canvas for macOS and Windows. AI coding agents you already use (Claude Code, Codex, opencode or Gemini CLI) build and edit real HTML and Tailwind screens on a live canvas, on your machine. No account and no API key are needed.
+
+## Key facts
+
+- Price: free, MIT licensed, no paid tier and no account.
+- Agents: runs on the Claude Code, Codex, opencode or Gemini CLI that is already installed and signed in; model usage is billed by that CLI's own subscription. Image generation uses Codex or the user's own OpenAI key.
+- Output: real HTML with Tailwind CSS; copy or export React, Vue or HTML with Tailwind.
+- Parallel agents: a lead agent researches once and briefs up to five workers on one canvas, each with its own cursor.
+- Checkpoints: every agent turn is saved; restore the project or a single frame, or compare a frame with an earlier version.
+- Figma: import .fig files and copy any frame back to Figma as SVG with editable layers.
+- Collaboration: invite collaborators with a code for real-time editing, or publish a public link with a clickable prototype.
+- Storage: projects are .esquo files on the user's machine (default ~/Documents/Esquo); nothing is uploaded unless a share link is published.
+- Platforms: macOS on Apple Silicon and Windows (the Windows build is not code signed yet).
+- External agents can read designs through the built-in MCP server (`esquo --mcp`).
+
+## Links
+
+- [Home](https://esquo.app/): features, how it works, FAQ
+- [Compare](https://esquo.app/compare): Esquo vs hosted AI design tools
+- [Download](https://github.com/Luca-Sordetti/esquo/releases/latest): latest macOS and Windows builds
+- [Source code](https://github.com/Luca-Sordetti/esquo)
+- [Changelog](https://github.com/Luca-Sordetti/esquo/releases)

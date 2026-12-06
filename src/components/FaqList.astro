@@ -1,0 +1,33 @@
+---
+import type { FaqItem } from "../data/faq";
+
+interface Props {
+	items: FaqItem[];
+	name: string;
+	class?: string;
+}
+
+const { items, name, class: className } = Astro.props;
+---
+
+<div class:list={["divide-y divide-line border-t border-line", className]}>
+	{items.map((item, index) => (
+		<details class="group" name={name} open={index === 0}>
+			<summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium text-ink transition-colors duration-150 ease-out hover:text-blue-hover [&::-webkit-details-marker]:hidden">
+				<span>{item.question}</span>
+				<svg
+					class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45 motion-reduce:transition-none"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-width="1.7"
+					viewBox="0 0 24 24"
+				>
+					<path d="M12 5v14M5 12h14"></path>
+				</svg>
+			</summary>
+			<div class="max-w-prose pb-5 text-base leading-7 text-ink-muted" set:html={item.answer} />
+		</details>
+	))}
+</div>

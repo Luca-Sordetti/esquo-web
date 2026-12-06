@@ -65,15 +65,32 @@ if (root.classList.contains("motion")) {
 	document.fonts.ready.then(grab);
 	addEventListener("resize", grab);
 
-	const paths = [...document.querySelectorAll<SVGPathElement>("[data-draw]")];
+	const paths = [...document.querySelectorAll<SVGPathElement>("[data-draw]")].map((path) => {
+		const length = path.getTotalLength();
+		const samples = Array.from({ length: 241 }, (_, index) => path.getPointAtLength((length * index) / 240).y);
+		return { path, samples, progress: 0, target: 0 };
+	});
+	let frame = 0;
+
+	const step = () => {
+		frame = 0;
+		for (const line of paths) {
+			line.progress += (line.target - line.progress) * 0.08;
+			if (Math.abs(line.target - line.progress) < 0.001) line.progress = line.target;
+			line.path.style.strokeDashoffset = `${1 - line.progress}`;
+			if (line.progress !== line.target) frame ||= requestAnimationFrame(step);
+		}
+	};
 
 	const draw = () => {
-		for (const path of paths) {
-			const box = path.closest("svg")?.getBoundingClientRect();
+		for (const line of paths) {
+			const box = line.path.closest("svg")?.getBoundingClientRect();
 			if (!box || box.height === 0) continue;
-			const progress = Math.min(Math.max((innerHeight * 0.7 - box.top) / box.height, 0), 1);
-			path.style.strokeDashoffset = `${1 - progress}`;
+			const target = ((innerHeight * 0.55 - box.top) / box.height) * 100;
+			const index = line.samples.findIndex((y) => y >= target);
+			line.target = index === -1 ? 1 : index / (line.samples.length - 1);
 		}
+		frame ||= requestAnimationFrame(step);
 	};
 
 	if (paths.length > 0) {
@@ -96,13 +113,14 @@ if (root.classList.contains("motion")) {
 			details.dataset.closing = "";
 		}
 		const to = open ? content.scrollHeight : 0;
+		const padding = getComputedStyle(content).paddingBottom;
 		content.style.overflow = "hidden";
 		const animation = content.animate(
 			[
-				{ height: `${from}px`, opacity: open ? 0 : 1 },
-				{ height: `${to}px`, opacity: open ? 1 : 0 },
+				{ height: `${from}px`, paddingBottom: open ? "0px" : padding, opacity: open ? 0 : 1 },
+				{ height: `${to}px`, paddingBottom: open ? padding : "0px", opacity: open ? 1 : 0 },
 			],
-			{ duration: 320, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+			{ duration: 300, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
 		);
 		running.set(content, animation);
 		animation.onfinish = () => {

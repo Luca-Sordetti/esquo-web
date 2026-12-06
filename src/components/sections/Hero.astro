@@ -2,10 +2,10 @@
 import EditorPreview from "../EditorPreview";
 ---
 
-<section data-no-reveal class="relative overflow-clip bg-surface pt-20 md:pt-32" aria-labelledby="lp-hero-h">
+<section data-no-reveal class="relative overflow-clip bg-surface pt-40" aria-labelledby="lp-hero-h">
 	<div class="pointer-events-none absolute inset-x-0 top-0 h-[880px] select-none" aria-hidden="true">
 		<div class="motion-dots absolute inset-0 text-ink/15 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_90%_75%_at_50%_30%,black_40%,transparent_85%)]"></div>
-		<div class="motion-parallax relative h-full w-full">
+		<div class="motion-parallax relative top-8 h-full w-full">
 			<div class="motion-drag [--dx:36px] [--dy:-22px] [--delay:0s] absolute left-4 top-[384px] hidden w-[196px] origin-top-left -rotate-6 scale-[0.7] lg:block xl:left-[3%] xl:scale-90 min-[1400px]:scale-100">
 				<div class="relative flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 shadow-pop">
 					<div class="flex items-center justify-between">
@@ -38,7 +38,7 @@ import EditorPreview from "../EditorPreview";
 			</div>
 			<div
 				data-grab="hero-frame"
-				class="motion-cursor [--dx:36px] [--dy:-22px] [--delay:0s] absolute left-4 top-8 flex items-start lg:left-[4%] lg:top-[336px] xl:left-[12%]"
+				class="motion-cursor [--dx:36px] [--dy:-22px] [--delay:0s] absolute left-4 top-20 flex items-start lg:left-[4%] lg:top-[336px] xl:left-[12%]"
 			>
 				<svg class="size-5 fill-blue-hover stroke-surface md:size-6" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
 					<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
@@ -47,7 +47,7 @@ import EditorPreview from "../EditorPreview";
 					Claude Code
 				</span>
 			</div>
-			<div class="motion-float [--delay:-2s] absolute right-[4%] top-[64px] hidden rotate-3 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-label shadow-pop lg:flex xl:right-[8%]">
+			<div class="motion-float [--delay:-2s] absolute right-[4%] top-[112px] hidden rotate-3 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-label shadow-pop lg:flex xl:right-[8%]">
 				<svg
 					class="size-3.5 text-ink-muted"
 					fill="none"
@@ -80,7 +80,7 @@ import EditorPreview from "../EditorPreview";
 			</div>
 			<div
 				data-grab="hero-redline"
-				class="motion-cursor [--dx:-30px] [--dy:26px] [--delay:-5s] [--ax:-44px] absolute right-4 top-3 flex items-start lg:right-[6%] lg:top-[520px] xl:right-[10%]"
+				class="motion-cursor [--dx:-30px] [--dy:26px] [--delay:-5s] [--ax:-44px] absolute right-4 top-16 flex items-start lg:right-[6%] lg:top-[520px] xl:right-[10%]"
 			>
 				<svg class="size-5 fill-component stroke-surface md:size-6" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
 					<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
@@ -105,7 +105,7 @@ import EditorPreview from "../EditorPreview";
 	</div>
 	<div class="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-5 text-center md:px-6">
 		<a
-			class="motion-enter [--delay:0ms] inline-flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3 text-sm text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink"
+			class="motion-enter [--delay:0ms] inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-sm text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink"
 			href="https://github.com/Luca-Sordetti/esquo/releases"
 		>
 			<span class="rounded-full bg-bubble px-2 py-0.5 text-xs font-medium text-selected-ink">New</span>
@@ -130,17 +130,31 @@ import EditorPreview from "../EditorPreview";
 			A free desktop canvas where Claude Code, Codex, opencode or Gemini build and edit real HTML and Tailwind screens, live, on your machine.
 		</p>
 		<form class="motion-enter [--delay:240ms] mt-10 w-full max-w-2xl text-left" action="#download" aria-label="Try a prompt">
-			<div class="flex flex-col gap-3 rounded-composer border border-field bg-surface p-3 shadow-pop transition-[border-color,box-shadow] duration-150 ease-out focus-within:border-blue focus-within:ring-4 focus-within:ring-blue/15 md:p-4">
-				<textarea
-					class="w-full resize-none bg-transparent px-2 pt-1 text-base leading-relaxed text-ink outline-none placeholder:text-ink-muted md:text-lg"
-					aria-label="Describe a screen"
-					name="prompt"
-					placeholder="Describe a screen…"
-					rows="2"
-				>A landing page for a neighbourhood coffee roaster, warm and minimal</textarea>
+			<div class="flex flex-col gap-3 rounded-composer border border-field bg-surface p-3 shadow-pop md:p-4">
+				<div class="relative">
+					<textarea
+						class="w-full resize-none bg-transparent px-2 pt-1 text-base leading-relaxed text-ink outline-none placeholder:text-ink-muted pointer-events-none in-[.motion]:placeholder:text-transparent md:text-lg"
+						data-typing-input
+						readonly
+						tabindex="-1"
+						aria-label="Describe a screen"
+						name="prompt"
+						placeholder="A landing page for a neighbourhood coffee roaster, warm and minimal"
+						rows="2"
+					></textarea>
+					<p
+						class="pointer-events-none absolute inset-0 px-2 pt-1 text-base leading-relaxed text-ink md:text-lg"
+						aria-hidden="true"
+						data-typing-text
+						hidden
+					>
+						<span data-typing-value></span>
+						<span class="ml-px inline-block h-[1.15em] w-0.5 translate-y-[0.2em] rounded-full bg-blue motion-caret"></span>
+					</p>
+				</div>
 				<div class="flex items-end gap-3">
 					<div class="min-w-0 flex-1" aria-label="What are you designing?" role="radiogroup">
-						<div class="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] md:flex-wrap">
+						<div class="flex flex-wrap gap-2 py-1">
 							<label class="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line px-3.5 text-sm font-medium text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink has-checked:border-transparent has-checked:bg-selected has-checked:text-selected-ink has-focus-visible:outline-2 has-focus-visible:outline-blue">
 								<input class="sr-only" checked name="kind" type="radio" value="website" />
 								<svg
@@ -214,11 +228,10 @@ import EditorPreview from "../EditorPreview";
 						</div>
 					</div>
 					<button
-						class="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-blue-hover px-3 text-sm font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue md:px-4"
+						class="mb-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-hover text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
 						aria-label="Create"
 						type="submit"
 					>
-						<span class="hidden md:inline">Create</span>
 						<svg
 							class="size-5"
 							aria-hidden="true"
@@ -274,7 +287,7 @@ import EditorPreview from "../EditorPreview";
 	</div>
 	<div class="motion-enter [--delay:460ms] relative z-10 mt-12 md:mt-16">
 		<div class="relative mx-auto max-w-6xl px-5 pb-16 md:px-6 md:pb-24">
-			<EditorPreview client:load>
+			<EditorPreview client:visible>
 				<figure
 					class="motion-rise overflow-hidden rounded-window border border-line bg-surface shadow-dialog"
 					aria-label="The Esquo editor: chat with the agent on the left, the live canvas in the middle and layers on the right."
@@ -288,7 +301,15 @@ import EditorPreview from "../EditorPreview";
 						</div>
 						<div class="ml-2 flex min-w-0 items-center gap-1 md:ml-57">
 							<span class="flex h-7 items-center gap-2 rounded-lg bg-hover pl-2 pr-3 text-xs font-medium text-ink">
-								<img class="size-3.5 rounded-sm object-cover" alt="" height="14" src="/images/canvas.webp" width="14" />
+								<img
+									loading="lazy"
+									decoding="async"
+									class="size-3.5 rounded-sm object-cover"
+									alt=""
+									height="14"
+									src="/images/canvas-48.webp"
+									width="14"
+								/>
 								<span>Acme website</span>
 							</span>
 							<span class="hidden h-7 items-center px-3 text-xs text-ink-muted sm:flex">Pulse analytics</span>
@@ -447,10 +468,14 @@ import EditorPreview from "../EditorPreview";
 							<p class="absolute left-6 top-5 text-xs font-medium text-ink md:left-10 md:top-6">Home</p>
 							<div class="absolute left-6 right-6 top-11 overflow-hidden rounded-md bg-surface shadow-pop md:left-10 md:right-10 md:top-12">
 								<img
+									loading="lazy"
+									decoding="async"
 									class="block h-[360px] w-full object-cover object-top md:h-[520px]"
 									alt="A coffee roastery landing page being designed on the canvas"
 									height="560"
-									src="/images/canvas.webp"
+									src="/images/canvas-1024.webp"
+									srcset="/images/canvas-640.webp 640w, /images/canvas-1024.webp 1024w, /images/canvas.webp 1600w"
+									sizes="(min-width: 1024px) 800px, 100vw"
 									width="800"
 								/>
 								<div class="pointer-events-none absolute inset-x-0 top-0 h-[46%] outline-2 -outline-offset-2 outline-blue" aria-hidden="true">
@@ -524,3 +549,50 @@ import EditorPreview from "../EditorPreview";
 		</div>
 	</div>
 </section>
+
+<script>
+	const input = document.querySelector<HTMLTextAreaElement>("[data-typing-input]");
+	const overlay = document.querySelector<HTMLElement>("[data-typing-text]");
+	const value = document.querySelector<HTMLElement>("[data-typing-value]");
+	const examples = [
+		{ kind: "website", text: "A landing page for a neighbourhood coffee roaster, warm and minimal" },
+		{ kind: "mobile", text: "A habit tracker app with streaks, a calm onboarding and dark mode" },
+		{ kind: "slides", text: "A 10-slide pitch deck for a climate fintech seed round" },
+		{ kind: "design-system", text: "A design system with tokens, buttons, inputs and cards, soft and rounded" },
+		{ kind: "website", text: "A pricing page for a developer API with three plans and a FAQ" },
+	];
+
+	if (input && overlay && value && document.documentElement.classList.contains("motion")) {
+		const radios = [...(input.form?.querySelectorAll<HTMLInputElement>('input[name="kind"]') ?? [])];
+		let example = 0;
+		let length = 0;
+		let deleting = false;
+		let touched = false;
+
+		for (const radio of radios) radio.addEventListener("change", () => (touched = true));
+
+		const tick = () => {
+			const { text } = examples[example];
+			if (deleting) {
+				length -= 1;
+				if (length <= 0) {
+					deleting = false;
+					example = (example + 1) % examples.length;
+					const next = radios.find((radio) => radio.value === examples[example].kind);
+					if (next && !touched) next.checked = true;
+				}
+			} else {
+				length += 1;
+				if (length >= text.length) deleting = true;
+			}
+			value.textContent = examples[example].text.slice(0, Math.max(length, 0));
+			overlay.toggleAttribute("data-idle", length >= text.length);
+			let delay = 34 + Math.random() * 40;
+			if (deleting) delay = length >= text.length ? 2400 : 14;
+			window.setTimeout(tick, delay);
+		};
+
+		overlay.hidden = false;
+		window.setTimeout(tick, 600);
+	}
+</script>

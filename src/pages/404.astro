@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Page not found · Esquo" description="This page doesn't exist. Go back to the Esquo home page.">
+	<div class="flex min-h-screen w-full flex-col bg-surface font-ui text-ink antialiased">
+		<Nav />
+		<main class="mx-auto flex max-w-6xl flex-1 flex-col items-center justify-center px-5 pt-40 pb-24 text-center md:px-6">
+			<p class="font-mono text-sm text-ink-muted">404</p>
+			<h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance md:text-6xl">This page doesn't exist</h1>
+			<a
+				class="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98]"
+				href="/"
+			>
+				Back to home
+			</a>
+		</main>
+		<Footer />
+	</div>
+</Layout>

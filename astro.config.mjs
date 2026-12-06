@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
 	site: "https://esquo.app",
+	trailingSlash: "never",
+	build: { format: "file" },
 	integrations: [react()],
 	vite: { plugins: [tailwindcss()] },
 });

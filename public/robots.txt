@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://esquo.app/sitemap.xml

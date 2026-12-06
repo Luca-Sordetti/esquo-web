@@ -2,26 +2,48 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { compareFaq, faqSchema } from "../data/faq";
+import FaqList from "../components/FaqList.astro";
+import { application, organization } from "../data/schema";
 ---
 
-<Layout title="Esquo vs other AI design tools" description="How Esquo compares with hosted AI design tools: price, agents, output and where your work lives.">
+<Layout
+	title="Esquo vs other AI design tools · Compare"
+	description="How Esquo compares with hosted AI design tools: price, agents, output and where your work lives."
+	schema={[
+		organization,
+		application,
+		{
+			"@type": "BreadcrumbList",
+			itemListElement: [
+				{ "@type": "ListItem", position: 1, name: "Esquo", item: "https://esquo.app/" },
+				{ "@type": "ListItem", position: 2, name: "Compare", item: "https://esquo.app/compare" },
+			],
+		},
+		faqSchema(compareFaq),
+	]}
+>
 	<div class="flex min-h-screen w-full flex-col bg-surface font-ui text-ink antialiased">
 		<Nav />
 		<main class="flex flex-col">
-			<section class="py-16 md:py-24" aria-labelledby="cp-h1">
+			<section data-no-reveal class="relative isolate overflow-clip pt-32 pb-16 md:pt-40 md:pb-24" aria-labelledby="cp-h1">
+				<div
+					class="motion-dots pointer-events-none absolute inset-0 -z-10 text-ink/15 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_80%_75%_at_50%_35%,black_40%,transparent_85%)]"
+					aria-hidden="true"
+				></div>
 				<div class="mx-auto flex max-w-6xl flex-col items-center px-5 text-center md:px-6">
-					<p class="text-sm font-medium text-selected-ink">Compare</p>
-					<h1 id="cp-h1" class="mt-3 text-4xl font-semibold tracking-tight text-balance md:text-6xl">
+					<p class="motion-enter [--delay:0ms] text-sm font-medium text-selected-ink">Compare</p>
+					<h1 id="cp-h1" class="motion-enter [--delay:80ms] mt-3 text-4xl font-semibold tracking-tight text-balance md:text-6xl">
 						How Esquo compares
 					</h1>
-					<p class="mt-5 max-w-2xl text-lg leading-8 text-ink-muted text-pretty">
+					<p class="motion-enter [--delay:160ms] mt-5 max-w-2xl text-lg leading-8 text-ink-muted text-pretty">
 						Other AI design tools are hosted, need an account and meter every prompt. Esquo is free, open source and runs on the CLI you already pay
 						for.
 					</p>
-					<div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+					<div class="motion-enter [--delay:240ms] mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 						<a
 							class="flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-							href="#"
+							href="https://github.com/Luca-Sordetti/esquo/releases/latest"
 						>
 							<svg
 								class="size-4.5"
@@ -44,7 +66,9 @@ import Footer from "../components/Footer.astro";
 							View on GitHub
 						</a>
 					</div>
-					<p class="mt-6 text-sm text-ink-muted">A general comparison by kind of tool, as of December 2026. Corrections welcome on GitHub.</p>
+					<p class="motion-enter [--delay:320ms] mt-6 text-sm text-ink-muted">
+						A general comparison by kind of tool, as of December 2026. Corrections welcome on GitHub.
+					</p>
 				</div>
 			</section>
 			<section class="pb-16 md:pb-24" aria-labelledby="cp-glance-h">
@@ -255,9 +279,13 @@ import Footer from "../components/Footer.astro";
 							</span>
 						</div>
 						<div aria-labelledby="cpg-a" role="rowgroup">
-							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-a">
-								Price and access
-							</h3>
+							<div role="row">
+								<div role="rowheader" aria-colspan="5">
+									<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-a">
+										Price and access
+									</h3>
+								</div>
+							</div>
 							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
 								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
 									Price
@@ -633,9 +661,13 @@ import Footer from "../components/Footer.astro";
 							</div>
 						</div>
 						<div aria-labelledby="cpg-b" role="rowgroup">
-							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-b">
-								AI
-							</h3>
+							<div role="row">
+								<div role="rowheader" aria-colspan="5">
+									<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-b">
+										AI
+									</h3>
+								</div>
+							</div>
 							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
 								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
 									Which agent or model
@@ -934,9 +966,13 @@ import Footer from "../components/Footer.astro";
 							</div>
 						</div>
 						<div aria-labelledby="cpg-c" role="rowgroup">
-							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-c">
-								Canvas
-							</h3>
+							<div role="row">
+								<div role="rowheader" aria-colspan="5">
+									<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-c">
+										Canvas
+									</h3>
+								</div>
+							</div>
 							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
 								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
 									Output
@@ -1313,9 +1349,13 @@ import Footer from "../components/Footer.astro";
 							</div>
 						</div>
 						<div aria-labelledby="cpg-d" role="rowgroup">
-							<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-d">
-								In and out
-							</h3>
+							<div role="row">
+								<div role="rowheader" aria-colspan="5">
+									<h3 class="pt-8 pb-2 text-lg font-semibold tracking-tight" id="cpg-d">
+										In and out
+									</h3>
+								</div>
+							</div>
 							<div class="grid gap-1 border-b border-line py-3 md:grid-cols-[1.1fr_1.4fr_1fr_1fr_1fr] md:items-start md:gap-4" role="row">
 								<span class="pb-1 text-ui font-medium md:py-2.5" role="rowheader">
 									Imports
@@ -1632,7 +1672,7 @@ import Footer from "../components/Footer.astro";
 								<span class="text-5xl font-semibold tracking-tight">$0</span>
 								<span class="text-base text-ink-muted">Free, forever · MIT</span>
 							</p>
-							<ul class="mt-6 flex flex-col gap-3 text-ui text-ink">
+							<ul class="mb-8 mt-6 flex flex-col gap-3 text-ui text-ink">
 								<li class="flex gap-2.5">
 									<svg
 										class="size-5 shrink-0 text-success"
@@ -1680,9 +1720,8 @@ import Footer from "../components/Footer.astro";
 								</li>
 							</ul>
 							<a
-								class="mt-8 flex h-11 items-center justify-center rounded-full bg-blue-hover px-5 text-ui font-medium text-on-accent transition-[filter] duration-150 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-								style="margin-top: auto"
-								href="#"
+								class="mt-auto flex h-11 items-center justify-center rounded-full bg-blue-hover px-5 text-ui font-medium text-on-accent transition-[filter] duration-150 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+								href="https://github.com/Luca-Sordetti/esquo/releases/latest"
 							>
 								Download for macOS
 							</a>
@@ -1721,79 +1760,23 @@ import Footer from "../components/Footer.astro";
 					<h2 id="cp-faq-h" class="text-3xl font-semibold tracking-tight text-balance md:text-5xl">
 						Questions
 					</h2>
-					<div class="flex flex-col divide-y divide-line border-y border-line">
-						<details class="group py-5" open="">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium focus-visible:outline-2 focus-visible:outline-blue">
-								<span>Can I still use my current design tool?</span>
-								<svg
-									class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45"
-									aria-hidden="true"
-									fill="none"
-									stroke="currentColor"
-									stroke-linecap="round"
-									stroke-width="1.7"
-									viewBox="0 0 24 24"
-								>
-									<path d="M12 5v14M5 12h14"></path>
-								</svg>
-							</summary>
-							<p class="mt-3 max-w-xl text-base leading-7 text-ink-muted">
-								Yes. Import a Figma .fig file to start from your existing work, and copy any frame back as SVG when you want to continue there.
-							</p>
-						</details>
-						<details class="group py-5">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium focus-visible:outline-2 focus-visible:outline-blue">
-								<span>What do I need to start?</span>
-								<svg
-									class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45"
-									aria-hidden="true"
-									fill="none"
-									stroke="currentColor"
-									stroke-linecap="round"
-									stroke-width="1.7"
-									viewBox="0 0 24 24"
-								>
-									<path d="M12 5v14M5 12h14"></path>
-								</svg>
-							</summary>
-							<p class="mt-3 max-w-xl text-base leading-7 text-ink-muted">
-								The app, and one coding CLI you're already signed in to: Claude Code, Codex, opencode or Gemini. No account or API key for Esquo
-								itself.
-							</p>
-						</details>
-						<details class="group py-5">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium focus-visible:outline-2 focus-visible:outline-blue">
-								<span>Is it really free?</span>
-								<svg
-									class="size-5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-45"
-									aria-hidden="true"
-									fill="none"
-									stroke="currentColor"
-									stroke-linecap="round"
-									stroke-width="1.7"
-									viewBox="0 0 24 24"
-								>
-									<path d="M12 5v14M5 12h14"></path>
-								</svg>
-							</summary>
-							<p class="mt-3 max-w-xl text-base leading-7 text-ink-muted">
-								Yes. It's MIT licensed with no paid tier. The agent runs on your own CLI subscription, so model usage is billed there, not by
-								us.
-							</p>
-						</details>
-					</div>
+					<FaqList items={compareFaq} name="compare-faq" />
 				</div>
 			</section>
 			<section class="pb-16 md:pb-24" aria-labelledby="cp-cta-h">
 				<div class="mx-auto max-w-6xl px-5 md:px-6">
-					<div class="flex flex-col items-center rounded-2xl bg-stage px-6 py-14 text-center md:py-20">
+					<div class="relative isolate flex flex-col items-center overflow-clip rounded-2xl bg-stage px-6 py-14 text-center md:py-20">
+						<div
+							class="motion-dots pointer-events-none absolute inset-0 -z-10 text-ink/20 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_80%_75%_at_50%_35%,black_40%,transparent_85%)]"
+							aria-hidden="true"
+						></div>
 						<h2 id="cp-cta-h" class="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
 							Try it with the agent you already have
 						</h2>
 						<p class="mt-4 max-w-xl text-base leading-7 text-ink">Free and open source, for macOS and Windows. No account or API key.</p>
 						<a
 							class="mt-8 flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-							href="#"
+							href="https://github.com/Luca-Sordetti/esquo/releases/latest"
 						>
 							<svg
 								class="size-4.5"
