@@ -2,11 +2,11 @@
 import EditorPreview from "../EditorPreview";
 ---
 
-<section data-no-reveal class="relative overflow-hidden bg-surface pt-20 md:pt-32" aria-labelledby="lp-hero-h">
+<section data-no-reveal class="relative overflow-clip bg-surface pt-20 md:pt-32" aria-labelledby="lp-hero-h">
 	<div class="pointer-events-none absolute inset-x-0 top-0 h-[880px] select-none" aria-hidden="true">
-		<div class="absolute inset-0 text-ink/15 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_90%_75%_at_50%_30%,black_40%,transparent_85%)]"></div>
+		<div class="motion-dots absolute inset-0 text-ink/15 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_90%_75%_at_50%_30%,black_40%,transparent_85%)]"></div>
 		<div class="motion-parallax relative h-full w-full">
-			<div class="motion-float [--delay:0ms] absolute left-4 top-[384px] hidden w-[196px] origin-top-left -rotate-6 scale-[0.7] lg:block xl:left-[3%] xl:scale-90 min-[1400px]:scale-100">
+			<div class="motion-drag [--dx:36px] [--dy:-22px] [--delay:0s] absolute left-4 top-[384px] hidden w-[196px] origin-top-left -rotate-6 scale-[0.7] lg:block xl:left-[3%] xl:scale-90 min-[1400px]:scale-100">
 				<div class="relative flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 shadow-pop">
 					<div class="flex items-center justify-between">
 						<span class="h-1.5 w-8 rounded-full bg-ink"></span>
@@ -27,7 +27,7 @@ import EditorPreview from "../EditorPreview";
 					</div>
 					<div class="absolute -inset-1.5 rounded-2xl border-[1.5px] border-blue">
 						<span class="absolute -left-1 -top-1 size-2 border border-blue bg-surface"></span>
-						<span class="absolute -right-1 -top-1 size-2 border border-blue bg-surface"></span>
+						<span class="absolute -right-1 -top-1 size-2 border border-blue bg-surface" data-grab-point="hero-frame"></span>
 						<span class="absolute -bottom-1 -left-1 size-2 border border-blue bg-surface"></span>
 						<span class="absolute -bottom-1 -right-1 size-2 border border-blue bg-surface"></span>
 					</div>
@@ -36,7 +36,10 @@ import EditorPreview from "../EditorPreview";
 					1440 × 900
 				</span>
 			</div>
-			<div class="motion-roam [--delay:0ms] absolute left-4 top-8 flex items-start lg:left-[4%] lg:top-[336px] xl:left-[12%]">
+			<div
+				data-grab="hero-frame"
+				class="motion-cursor [--dx:36px] [--dy:-22px] [--delay:0s] absolute left-4 top-8 flex items-start lg:left-[4%] lg:top-[336px] xl:left-[12%]"
+			>
 				<svg class="size-5 fill-blue-hover stroke-surface md:size-6" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
 					<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
 				</svg>
@@ -60,7 +63,7 @@ import EditorPreview from "../EditorPreview";
 				<span class="font-medium text-ink">Hero</span>
 				<span class="text-ink-muted">section</span>
 			</div>
-			<div class="motion-float [--delay:-4s] absolute right-[4%] top-[400px] hidden -rotate-2 items-center xl:flex">
+			<div class="motion-drag [--dx:-30px] [--dy:26px] [--delay:-5s] absolute right-[4%] top-[400px] hidden -rotate-2 items-center xl:flex">
 				<span class="h-14 w-[72px] rounded-md border border-line bg-surface shadow-pop"></span>
 				<div class="relative flex w-10 items-center">
 					<span class="h-2.5 w-px bg-redline"></span>
@@ -68,9 +71,17 @@ import EditorPreview from "../EditorPreview";
 					<span class="h-2.5 w-px bg-redline"></span>
 					<span class="absolute left-1/2 top-3 -translate-x-1/2 rounded bg-redline px-1 font-mono text-caption font-semibold text-night">40</span>
 				</div>
-				<span class="h-14 w-[72px] rounded-md border-2 border-blue bg-surface shadow-pop"></span>
+				<span
+					class="h-14 w-[72px] rounded-md border-2 border-blue bg-surface shadow-pop"
+					data-grab-point="hero-redline"
+					data-grab-x="0.4"
+					data-grab-y="0.6"
+				></span>
 			</div>
-			<div class="motion-roam [--delay:-3s] absolute right-4 top-3 flex items-start lg:right-[6%] lg:top-[520px] xl:right-[10%]">
+			<div
+				data-grab="hero-redline"
+				class="motion-cursor [--dx:-30px] [--dy:26px] [--delay:-5s] [--ax:-44px] absolute right-4 top-3 flex items-start lg:right-[6%] lg:top-[520px] xl:right-[10%]"
+			>
 				<svg class="size-5 fill-component stroke-surface md:size-6" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
 					<path d="M4.5 3.5 19 10.2l-6.3 1.9-2 6.4z"></path>
 				</svg>
@@ -112,7 +123,7 @@ import EditorPreview from "../EditorPreview";
 				<path d="m9.5 6 6 6-6 6"></path>
 			</svg>
 		</a>
-		<h1 class="motion-enter [--delay:80ms] mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-7xl">
+		<h1 id="lp-hero-h" class="motion-enter [--delay:80ms] mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-7xl">
 			Design real interfaces with the agent you already use
 		</h1>
 		<p class="motion-enter [--delay:160ms] mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted text-pretty md:text-xl">
@@ -225,7 +236,7 @@ import EditorPreview from "../EditorPreview";
 			</div>
 			<p class="mt-3 text-center text-sm text-ink-muted">Create opens the app with your prompt ready. Free, no account.</p>
 		</form>
-		<div class="motion-enter [--delay:320ms] mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+		<div id="download" class="motion-enter [--delay:320ms] mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
 			<a
 				class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
 				href="https://github.com/Luca-Sordetti/esquo/releases/latest"

@@ -34,4 +34,97 @@ if (root.classList.contains("motion")) {
 	);
 
 	for (const target of targets) observer.observe(target);
+
+	const grab = () => {
+		for (const cursor of document.querySelectorAll<HTMLElement>("[data-grab]")) {
+			const point = document.querySelector<HTMLElement>(`[data-grab-point="${cursor.dataset.grab}"]`);
+			const frame = point?.closest<HTMLElement>(".motion-drag");
+			const tip = cursor.querySelector("svg");
+			if (!point || !frame || !tip || point.getClientRects().length === 0 || tip.getClientRects().length === 0) {
+				cursor.style.removeProperty("--gx");
+				cursor.style.removeProperty("--gy");
+				continue;
+			}
+			const animations = [...cursor.getAnimations(), ...frame.getAnimations()].filter(
+				(animation): animation is CSSAnimation => animation instanceof CSSAnimation && ["cursor", "drag"].includes(animation.animationName),
+			);
+			const times = animations.map((animation) => animation.currentTime);
+			for (const animation of animations) animation.currentTime = 11400 + Number(animation.effect?.getTiming().delay ?? 0);
+			const target = point.getBoundingClientRect();
+			const from = tip.getBoundingClientRect();
+			const x = target.left + target.width * Number(point.dataset.grabX ?? 0.5) - (from.left + from.width * 0.2);
+			const y = target.top + target.height * Number(point.dataset.grabY ?? 0.5) - (from.top + from.height * 0.15);
+			animations.forEach((animation, index) => (animation.currentTime = times[index]));
+			const gx = parseFloat(getComputedStyle(cursor).getPropertyValue("--gx")) || 0;
+			const gy = parseFloat(getComputedStyle(cursor).getPropertyValue("--gy")) || 0;
+			cursor.style.setProperty("--gx", `${gx + x}px`);
+			cursor.style.setProperty("--gy", `${gy + y}px`);
+		}
+	};
+
+	document.fonts.ready.then(grab);
+	addEventListener("resize", grab);
+
+	const paths = [...document.querySelectorAll<SVGPathElement>("[data-draw]")];
+
+	const draw = () => {
+		for (const path of paths) {
+			const box = path.closest("svg")?.getBoundingClientRect();
+			if (!box || box.height === 0) continue;
+			const progress = Math.min(Math.max((innerHeight * 0.7 - box.top) / box.height, 0), 1);
+			path.style.strokeDashoffset = `${1 - progress}`;
+		}
+	};
+
+	if (paths.length > 0) {
+		draw();
+		addEventListener("scroll", draw, { passive: true });
+		addEventListener("resize", draw);
+	}
+
+	const running = new WeakMap<HTMLElement, Animation>();
+
+	const animate = (details: HTMLDetailsElement, open: boolean) => {
+		const content = details.querySelector("summary")?.nextElementSibling;
+		if (!(content instanceof HTMLElement)) return;
+		const from = content.getBoundingClientRect().height;
+		running.get(content)?.cancel();
+		if (open) {
+			details.open = true;
+			delete details.dataset.closing;
+		} else {
+			details.dataset.closing = "";
+		}
+		const to = open ? content.scrollHeight : 0;
+		content.style.overflow = "hidden";
+		const animation = content.animate(
+			[
+				{ height: `${from}px`, opacity: open ? 0 : 1 },
+				{ height: `${to}px`, opacity: open ? 1 : 0 },
+			],
+			{ duration: 320, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+		);
+		running.set(content, animation);
+		animation.onfinish = () => {
+			running.delete(content);
+			content.style.removeProperty("overflow");
+			if (open) return;
+			details.open = false;
+			delete details.dataset.closing;
+		};
+	};
+
+	for (const details of document.querySelectorAll<HTMLDetailsElement>("details[name]")) {
+		const group = details.getAttribute("name");
+		details.removeAttribute("name");
+		details.dataset.group = group ?? "";
+		details.querySelector("summary")?.addEventListener("click", (event) => {
+			event.preventDefault();
+			if (details.open && details.dataset.closing === undefined) return animate(details, false);
+			for (const other of document.querySelectorAll<HTMLDetailsElement>(`details[data-group="${group}"][open]`)) {
+				if (other !== details && other.dataset.closing === undefined) animate(other, false);
+			}
+			animate(details, true);
+		});
+	}
 }

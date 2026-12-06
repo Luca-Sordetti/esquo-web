@@ -128,6 +128,23 @@ body {
 			roam 11s ease-in-out var(--delay, 0ms) infinite;
 	}
 
+	.motion-drag {
+		animation:
+			fade 900ms ease-out 500ms both,
+			drag 10s ease-in-out var(--delay, 0s) infinite;
+	}
+
+	.motion-cursor {
+		transform-origin: 0 0;
+		animation:
+			fade 900ms ease-out 500ms both,
+			cursor 10s ease-in-out var(--delay, 0s) infinite;
+	}
+
+	.motion details[data-closing] summary svg {
+		rotate: 0deg;
+	}
+
 	.motion-dash {
 		animation: dash 1.4s linear infinite;
 	}
@@ -150,6 +167,16 @@ body {
 			animation: parallax linear both;
 			animation-timeline: scroll(root);
 			animation-range: 0 900px;
+		}
+
+		.motion-dots {
+			animation:
+				dots-in linear both,
+				dots-drift linear both;
+			animation-timeline: view(), view();
+			animation-range:
+				entry 0% entry 80%,
+				cover 0% cover 100%;
 		}
 
 		.motion-rise {
@@ -195,6 +222,65 @@ body {
 	}
 	75% {
 		transform: translate(-14px, 6px);
+	}
+}
+
+@keyframes drag {
+	0%,
+	18% {
+		translate: 0 0;
+	}
+	45%,
+	58% {
+		translate: var(--dx, 0px) var(--dy, 0px);
+	}
+	85%,
+	100% {
+		translate: 0 0;
+	}
+}
+
+@keyframes cursor {
+	0%,
+	100% {
+		translate: calc(var(--gx, 0px) + var(--ax, 44px)) calc(var(--gy, 0px) + 34px);
+		scale: 1;
+	}
+	14% {
+		translate: var(--gx, 0px) var(--gy, 0px);
+		scale: 1;
+	}
+	18% {
+		translate: var(--gx, 0px) var(--gy, 0px);
+		scale: 0.92;
+	}
+	45%,
+	58% {
+		translate: calc(var(--gx, 0px) + var(--dx, 0px) * var(--follow, 1)) calc(var(--gy, 0px) + var(--dy, 0px) * var(--follow, 1));
+		scale: 0.92;
+	}
+	85% {
+		translate: var(--gx, 0px) var(--gy, 0px);
+		scale: 0.92;
+	}
+	89% {
+		translate: var(--gx, 0px) var(--gy, 0px);
+		scale: 1;
+	}
+}
+
+@keyframes dots-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes dots-drift {
+	from {
+		background-position: 0 -72px;
+	}
+	to {
+		background-position: 0 72px;
 	}
 }
 

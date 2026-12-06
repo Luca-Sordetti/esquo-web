@@ -1,8 +1,8 @@
-<section class="relative isolate overflow-hidden bg-hover py-16 md:py-24" aria-labelledby="expect-h">
+<section class="relative isolate overflow-clip bg-hover py-16 md:py-24" aria-labelledby="expect-h">
 	<div class="pointer-events-none absolute right-[-120px] top-14 -z-10 hidden lg:block" aria-hidden="true">
 		<p class="mb-2 text-sm font-medium text-ink">Frame · 1440</p>
 		<div class="relative h-[180px] w-[540px] rounded-sm border-2 border-ink-muted opacity-40">
-			<div class="absolute inset-0 bg-[radial-gradient(var(--color-ink-muted)_1px,transparent_1px)] bg-size-[24px_24px] opacity-25"></div>
+			<div class="motion-dots absolute inset-0 bg-[radial-gradient(var(--color-ink-muted)_1px,transparent_1px)] bg-size-[24px_24px] opacity-25"></div>
 			<span class="absolute -left-1.5 -top-1.5 size-3 border-2 border-ink-muted bg-surface"></span>
 			<span class="absolute -right-1.5 -top-1.5 size-3 border-2 border-ink-muted bg-surface"></span>
 			<span class="absolute -bottom-1.5 -left-1.5 size-3 border-2 border-ink-muted bg-surface"></span>
@@ -16,7 +16,9 @@
 	</div>
 	<div class="mx-auto max-w-6xl px-5 md:px-6">
 		<p class="text-sm font-medium text-selected-ink">All the features</p>
-		<h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">Everything you'd expect from a design tool</h2>
+		<h2 id="expect-h" class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+			Everything you'd expect from a design tool
+		</h2>
 		<p class="mt-4 max-w-xl text-base leading-7 text-ink">And it all works with the agent too.</p>
 		<ul class="mt-12 grid grid-cols-2 gap-x-6 md:mt-16 md:grid-cols-4 md:gap-x-8">
 			<li class="flex items-start gap-2.5 border-t border-line py-3.5 text-ui text-ink">

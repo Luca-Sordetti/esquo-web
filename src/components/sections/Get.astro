@@ -1,6 +1,6 @@
-<section class="relative isolate overflow-hidden bg-hover py-20 md:py-32" aria-labelledby="get-h">
+<section class="relative isolate overflow-clip bg-hover py-20 md:py-32" aria-labelledby="get-h">
 	<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-		<div class="absolute inset-0 bg-[radial-gradient(var(--color-ink-muted)_1px,transparent_1px)] bg-size-[24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,black_30%,transparent_90%)]"></div>
+		<div class="motion-dots absolute inset-0 bg-[radial-gradient(var(--color-ink-muted)_1px,transparent_1px)] bg-size-[24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,black_30%,transparent_90%)]"></div>
 		<div class="motion-float [--delay:0ms] absolute left-[5%] top-20 hidden -rotate-6 lg:block">
 			<p class="mb-1.5 text-caption text-ink">Pricing</p>
 			<div class="w-48 rounded-lg border border-line bg-surface p-3 shadow-pop">
@@ -42,10 +42,10 @@
 				<div class="mt-auto h-4 rounded-full bg-lime"></div>
 			</div>
 		</div>
-		<div class="motion-float [--delay:-1s] absolute right-[6%] top-16 hidden rotate-3 lg:block">
+		<div class="motion-drag [--dx:-34px] [--dy:24px] [--delay:-2s] absolute right-[6%] top-16 hidden rotate-3 lg:block">
 			<p class="mb-1.5 text-caption text-ink">Hero</p>
 			<div class="relative">
-				<div class="w-56 rounded-lg border border-line bg-surface p-3 shadow-pop">
+				<div class="w-56 rounded-lg border border-line bg-surface p-3 shadow-pop" data-grab-point="get-hero" data-grab-x="0.15" data-grab-y="0.7">
 					<div class="h-20 rounded-md bg-stage"></div>
 					<div class="mt-3 h-2 w-24 rounded-full bg-ink"></div>
 					<div class="mt-1.5 h-1.5 w-full rounded-full bg-line"></div>
@@ -55,7 +55,7 @@
 				<span class="absolute -bottom-8 left-1/2 -translate-x-1/2 rounded bg-blue-hover px-1.5 py-0.5 text-caption font-medium text-on-accent">
 					1440 × 900
 				</span>
-				<div class="motion-roam [--delay:-2s] absolute -left-16 top-[62%] flex items-start">
+				<div data-grab="get-hero" class="motion-cursor [--follow:0] [--delay:-2s] absolute -left-16 top-[62%] flex items-start">
 					<svg class="size-5 fill-current stroke-surface text-blue-hover" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
 						<path d="M5 3.5 19 10l-6.2 1.9L10 18z"></path>
 					</svg>
@@ -72,16 +72,21 @@
 				<div class="mt-auto h-3.5 w-full rounded-full bg-blue"></div>
 			</div>
 		</div>
-		<div class="motion-float [--delay:-6s] absolute bottom-14 right-[13%] hidden -rotate-3 lg:block">
+		<div class="motion-drag [--dx:30px] [--dy:-26px] [--delay:-7s] absolute bottom-14 right-[13%] hidden -rotate-3 lg:block">
 			<p class="mb-1.5 text-caption text-ink">Checkout</p>
 			<div class="relative">
-				<div class="flex w-44 flex-col gap-2 rounded-lg border border-line bg-surface p-3 shadow-pop">
+				<div
+					class="flex w-44 flex-col gap-2 rounded-lg border border-line bg-surface p-3 shadow-pop"
+					data-grab-point="get-checkout"
+					data-grab-x="0.12"
+					data-grab-y="0.15"
+				>
 					<div class="h-2 w-16 rounded-full bg-ink"></div>
 					<div class="h-4 rounded border border-line"></div>
 					<div class="h-4 rounded border border-line"></div>
 					<div class="h-5 rounded-md bg-ink"></div>
 				</div>
-				<div class="motion-roam [--delay:-5s] absolute -left-14 -top-7 flex items-start">
+				<div data-grab="get-checkout" class="motion-cursor [--follow:0] [--delay:-7s] absolute -left-14 -top-7 flex items-start">
 					<svg class="size-5 fill-current stroke-surface text-component" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
 						<path d="M5 3.5 19 10l-6.2 1.9L10 18z"></path>
 					</svg>
