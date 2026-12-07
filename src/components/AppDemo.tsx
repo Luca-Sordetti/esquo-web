@@ -38,6 +38,14 @@ export default function AppDemo() {
 	}, []);
 
 	useEffect(() => {
+		const ready = (event: MessageEvent<{ type?: string }>) => {
+			if (event.source === frame.current?.contentWindow && event.data?.type === "esquo-demo-ready") setLoaded(true);
+		};
+		addEventListener("message", ready);
+		return () => removeEventListener("message", ready);
+	}, []);
+
+	useEffect(() => {
 		frame.current?.contentWindow?.postMessage({ type: "esquo-demo-theme", theme }, location.origin);
 	}, [theme, loaded]);
 
@@ -89,7 +97,7 @@ export default function AppDemo() {
 						title="Esquo, running live: the agent chat, the canvas and the layers panel"
 						loading="lazy"
 						tabIndex={active ? 0 : -1}
-						onLoad={() => setLoaded(true)}
+						onLoad={() => setTimeout(() => setLoaded(true), 8000)}
 					/>
 				)}
 				{!active && (
