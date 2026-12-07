@@ -104,7 +104,7 @@ if (root.classList.contains("motion")) {
 	const animate = (details: HTMLDetailsElement, open: boolean) => {
 		const content = details.querySelector("summary")?.nextElementSibling;
 		if (!(content instanceof HTMLElement)) return;
-		const from = content.getBoundingClientRect().height;
+		const from = details.open ? content.getBoundingClientRect().height : 0;
 		running.get(content)?.cancel();
 		if (open) {
 			details.open = true;
@@ -117,8 +117,8 @@ if (root.classList.contains("motion")) {
 		content.style.overflow = "hidden";
 		const animation = content.animate(
 			[
-				{ height: `${from}px`, paddingBottom: open ? "0px" : padding, opacity: open ? 0 : 1 },
-				{ height: `${to}px`, paddingBottom: open ? padding : "0px", opacity: open ? 1 : 0 },
+				{ height: `${from}px`, paddingBottom: open ? "0px" : padding },
+				{ height: `${to}px`, paddingBottom: open ? padding : "0px" },
 			],
 			{ duration: 300, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
 		);
@@ -132,15 +132,17 @@ if (root.classList.contains("motion")) {
 		};
 	};
 
-	for (const details of document.querySelectorAll<HTMLDetailsElement>("details[name]")) {
+	for (const details of document.querySelectorAll<HTMLDetailsElement>("main details")) {
 		const group = details.getAttribute("name");
 		details.removeAttribute("name");
-		details.dataset.group = group ?? "";
+		if (group) details.dataset.group = group;
 		details.querySelector("summary")?.addEventListener("click", (event) => {
 			event.preventDefault();
 			if (details.open && details.dataset.closing === undefined) return animate(details, false);
-			for (const other of document.querySelectorAll<HTMLDetailsElement>(`details[data-group="${group}"][open]`)) {
-				if (other !== details && other.dataset.closing === undefined) animate(other, false);
+			if (group) {
+				for (const other of document.querySelectorAll<HTMLDetailsElement>(`details[data-group="${group}"][open]`)) {
+					if (other !== details && other.dataset.closing === undefined) animate(other, false);
+				}
 			}
 			animate(details, true);
 		});
