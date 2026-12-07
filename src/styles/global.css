@@ -186,15 +186,17 @@ body {
 
 	@supports (animation-timeline: view()) {
 		.motion-parallax {
-			animation: parallax linear both;
+			animation-name: parallax;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 			animation-range: 0 900px;
 		}
 
 		.motion-dots {
-			animation:
-				dots-in linear both,
-				dots-drift linear both;
+			animation-name: dots-in, dots-drift;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view(), view();
 			animation-range:
 				entry 0% entry 80%,
@@ -202,7 +204,9 @@ body {
 		}
 
 		.motion-rise {
-			animation: rise linear both;
+			animation-name: rise;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 90%;
 		}
