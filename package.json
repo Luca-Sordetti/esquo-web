@@ -5,9 +5,10 @@
 	"packageManager": "yarn@1.22.22",
 	"scripts": {
 		"dev": "portless esquo-web astro dev",
-		"build": "astro build",
+		"build": "sh scripts/demo.sh && astro build",
 		"preview": "astro preview",
-		"check": "astro check"
+		"check": "astro check",
+		"demo": "sh scripts/demo.sh"
 	},
 	"dependencies": {
 		"@astrojs/react": "^7.1.9",
