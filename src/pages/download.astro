@@ -4,9 +4,7 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import { application, organization } from "../data/schema";
 import { latest, releases, repo } from "../data/releases";
-
-const formatDate = (date: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(date));
-const formatSize = (size: number) => `${(size / 1e6).toFixed(1)}\u00a0MB`;
+import { formatDate, formatSize } from "../data/github";
 
 const fallback = { url: `${repo}/releases/latest`, size: 0 };
 
@@ -15,7 +13,7 @@ const platforms = [
 		name: "macOS",
 		icon: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701",
 		builds: [
-			{ label: "Apple Silicon", detail: "M1 and later, .dmg", download: latest?.mac ?? fallback },
+			{ key: "mac", label: "Apple Silicon", detail: "M1 and later, .dmg", download: latest?.mac ?? fallback },
 			{ label: "Intel", detail: "x64", download: undefined },
 		],
 	},
@@ -23,7 +21,7 @@ const platforms = [
 		name: "Windows",
 		icon: "M0 0h11.377v11.372H0Zm12.623 0H24v11.372H12.623ZM0 12.623h11.377V24H0Zm12.623 0H24V24H12.623",
 		builds: [
-			{ label: "x64", detail: "Windows 10 and 11, installer", download: latest?.windows ?? fallback },
+			{ key: "windows", label: "x64", detail: "Windows 10 and 11, installer", download: latest?.windows ?? fallback },
 			{ label: "ARM64", detail: "Snapdragon and other ARM PCs", download: undefined },
 		],
 	},
@@ -90,7 +88,7 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 					{latest && (
 						<p class="motion-enter [--delay:240ms] mt-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-ink-muted">
 							<span class="size-1.5 rounded-full bg-success" />
-							<span>
+							<span data-latest-label>
 								Version {latest.version} · {formatDate(latest.date)}
 							</span>
 						</p>
@@ -140,7 +138,7 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 										<li class="flex items-center justify-between gap-4 py-4">
 											<div class="min-w-0">
 												<p class="text-ui font-medium">{build.label}</p>
-												<p class="mt-0.5 text-sm text-ink-muted">
+												<p class="mt-0.5 text-sm text-ink-muted" data-latest-detail={build.key} data-detail={build.detail}>
 													{build.download?.size ? `${build.detail} · ${formatSize(build.download.size)}` : build.detail}
 												</p>
 											</div>
@@ -149,6 +147,7 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 													class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-blue-hover px-4 text-sm font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
 													href={build.download.url}
 													download
+													data-latest={build.key}
 													aria-label={`Download Esquo for ${platform.name} ${build.label}`}
 												>
 													<svg
@@ -278,12 +277,21 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 							</svg>
 						</a>
 					</div>
-					<ul class="mt-8 divide-y divide-line border-t border-line">
+					<ul class="mt-8 divide-y divide-line border-t border-line" data-versions>
 						{releases.map((release, index) => (
-							<li class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 py-4 md:grid-cols-[10rem_1fr_auto]">
+							<li
+								data-release={release.version}
+								class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 py-4 md:grid-cols-[10rem_1fr_auto]"
+							>
 								<div class="flex items-center gap-2">
-									<span class="font-mono text-ui font-medium">v{release.version}</span>
-									{index === 0 && <span class="rounded-full bg-selected px-2 py-0.5 text-xs font-medium text-selected-ink">Latest</span>}
+									<span class="font-mono text-ui font-medium" data-version>
+										v{release.version}
+									</span>
+									{index === 0 && (
+										<span data-badge class="rounded-full bg-selected px-2 py-0.5 text-xs font-medium text-selected-ink">
+											Latest
+										</span>
+									)}
 								</div>
 								<time class="text-sm text-ink-muted" datetime={release.date}>
 									{formatDate(release.date)}
@@ -294,10 +302,13 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 											class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
 											href={release.mac.url}
 											download
+											data-asset="mac"
 											aria-label={`Download version ${release.version} for macOS`}
 										>
 											macOS
-											<span class="text-ink-muted">{formatSize(release.mac.size)}</span>
+											<span class="text-ink-muted" data-size>
+												{formatSize(release.mac.size)}
+											</span>
 										</a>
 									)}
 									{release.windows && (
@@ -305,15 +316,19 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 											class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
 											href={release.windows.url}
 											download
+											data-asset="windows"
 											aria-label={`Download version ${release.version} for Windows`}
 										>
 											Windows
-											<span class="text-ink-muted">{formatSize(release.windows.size)}</span>
+											<span class="text-ink-muted" data-size>
+												{formatSize(release.windows.size)}
+											</span>
 										</a>
 									)}
 									<a
 										class="inline-flex h-8 items-center px-2 text-sm font-medium text-blue-hover hover:underline focus-visible:outline-2 focus-visible:outline-blue"
 										href={release.notes}
+										data-notes
 										aria-label={`Release notes for version ${release.version}`}
 									>
 										Notes
@@ -330,6 +345,76 @@ const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
 </Layout>
 
 <script>
+	import { formatDate, formatSize, parseReleases, releasesApi, type Release } from "../data/github";
+
+	const cacheKey = "esquo-releases";
+	const cacheAge = 30 * 60 * 1000;
+
+	const loadReleases = async (): Promise<Release[]> => {
+		try {
+			const cached = JSON.parse(localStorage.getItem(cacheKey) ?? "null") as { at: number; releases: Release[] } | null;
+			if (cached && Date.now() - cached.at < cacheAge) return cached.releases;
+		} catch {}
+		const response = await fetch(releasesApi, { headers: { Accept: "application/vnd.github+json" } });
+		if (!response.ok) return [];
+		const releases = parseReleases(await response.json());
+		try {
+			localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), releases }));
+		} catch {}
+		return releases;
+	};
+
+	const list = document.querySelector<HTMLElement>("[data-versions]");
+	const template = list?.querySelector<HTMLElement>("[data-release]");
+
+	if (list && template) {
+		loadReleases()
+			.then((releases) => {
+				const shown = new Set([...list.querySelectorAll<HTMLElement>("[data-release]")].map((row) => row.dataset.release));
+				const known = releases.findIndex((release) => shown.has(release.version));
+				if (known <= 0) return;
+				const fresh = releases.slice(0, known);
+
+				for (const release of fresh.slice().reverse()) {
+					const row = template.cloneNode(true) as HTMLElement;
+					row.dataset.release = release.version;
+					row.querySelector("[data-version]")!.textContent = `v${release.version}`;
+					const time = row.querySelector("time")!;
+					time.dateTime = release.date;
+					time.textContent = formatDate(release.date);
+					for (const platform of ["mac", "windows"] as const) {
+						const link = row.querySelector<HTMLAnchorElement>(`[data-asset="${platform}"]`);
+						const download = release[platform];
+						if (!link) continue;
+						link.hidden = !download;
+						if (!download) continue;
+						link.href = download.url;
+						link.setAttribute("aria-label", `Download version ${release.version} for ${platform === "mac" ? "macOS" : "Windows"}`);
+						link.querySelector("[data-size]")!.textContent = formatSize(download.size);
+					}
+					const notes = row.querySelector<HTMLAnchorElement>("[data-notes]")!;
+					notes.href = release.notes;
+					notes.setAttribute("aria-label", `Release notes for version ${release.version}`);
+					list.prepend(row);
+				}
+
+				for (const badge of [...list.querySelectorAll("[data-badge]")].slice(1)) badge.remove();
+
+				const [latest] = fresh;
+				const label = document.querySelector("[data-latest-label]");
+				if (label) label.textContent = `Version ${latest.version} · ${formatDate(latest.date)}`;
+				for (const platform of ["mac", "windows"] as const) {
+					const download = latest[platform];
+					const link = document.querySelector<HTMLAnchorElement>(`[data-latest="${platform}"]`);
+					const detail = document.querySelector<HTMLElement>(`[data-latest-detail="${platform}"]`);
+					if (!download || !link || !detail) continue;
+					link.href = download.url;
+					detail.textContent = `${detail.dataset.detail} · ${formatSize(download.size)}`;
+				}
+			})
+			.catch(() => {});
+	}
+
 	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
 		button.addEventListener("click", async () => {
 			const label = button.querySelector("[data-copy-label]");
