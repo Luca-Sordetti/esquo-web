@@ -28,6 +28,17 @@ const image = new URL("/og.png", Astro.site);
 		<link rel="sitemap" href="/sitemap.xml" />
 		<meta name="color-scheme" content="dark" />
 		<meta name="theme-color" content="#161618" />
+		<script is:inline>
+			window.applyTheme = (theme) => {
+				const dark = theme !== "light";
+				document.documentElement.classList.toggle("dark", dark);
+				document.querySelector('meta[name="color-scheme"]').content = dark ? "dark" : "light";
+				document.querySelector('meta[name="theme-color"]').content = dark ? "#161618" : "#ffffff";
+			};
+			try {
+				window.applyTheme(localStorage.getItem("theme") ?? "dark");
+			} catch {}
+		</script>
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Esquo" />
 		<meta property="og:url" content={canonical} />

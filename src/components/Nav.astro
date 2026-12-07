@@ -7,7 +7,7 @@ import Logo from "./Logo.astro";
 	class="group/header fixed inset-x-0 top-0 z-30 w-full border-b border-transparent font-ui text-ink transition-[background-color,border-color] duration-200 ease-out data-scrolled:border-line data-scrolled:bg-surface/90 data-scrolled:backdrop-blur has-[details[open]]:border-line has-[details[open]]:bg-surface"
 	data-header
 >
-	<div class="mx-auto flex h-24 max-w-6xl items-center gap-8 px-8 transition-[height,padding] duration-200 ease-out group-data-scrolled/header:h-16 group-data-scrolled/header:px-5 md:px-12 md:group-data-scrolled/header:px-6">
+	<div class="mx-auto flex h-24 max-w-6xl items-center gap-8 whitespace-nowrap px-8 transition-[height,padding] duration-200 ease-out group-data-scrolled/header:h-16 group-data-scrolled/header:px-5 md:px-12 md:group-data-scrolled/header:px-6">
 		<a
 			class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg py-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
 			href="/"
@@ -52,8 +52,40 @@ import Logo from "./Logo.astro";
 			</ul>
 		</nav>
 		<div class="ml-auto flex items-center gap-2">
+			<button
+				class="grid size-10 cursor-pointer place-items-center rounded-full text-ink-muted transition-colors duration-150 ease-out hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+				type="button"
+				aria-label="Switch to light theme"
+				data-theme-toggle
+			>
+				<svg
+					class="size-5 dark:block hidden"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="1.7"
+					viewBox="0 0 24 24"
+				>
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path>
+				</svg>
+				<svg
+					class="size-5 dark:hidden"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="1.7"
+					viewBox="0 0 24 24"
+				>
+					<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"></path>
+				</svg>
+			</button>
 			<a
-				class="hidden h-10 items-center gap-2 rounded-full border border-field px-4 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue lg:inline-flex"
+				class="hidden h-10 items-center gap-2 rounded-full border border-field px-4 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue xl:inline-flex"
 				href="https://github.com/Luca-Sordetti/esquo"
 			>
 				<svg class="size-[18px]" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
@@ -267,6 +299,18 @@ import Logo from "./Logo.astro";
 	const syncHeader = () => header?.toggleAttribute("data-scrolled", scrollY > 8);
 	syncHeader();
 	addEventListener("scroll", syncHeader, { passive: true });
+
+	const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+	const label = () => toggle?.setAttribute("aria-label", `Switch to ${document.documentElement.classList.contains("dark") ? "light" : "dark"} theme`);
+	label();
+	toggle?.addEventListener("click", () => {
+		const theme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+		(window as unknown as { applyTheme: (theme: string) => void }).applyTheme(theme);
+		try {
+			localStorage.setItem("theme", theme);
+		} catch {}
+		label();
+	});
 
 	const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
 	const panel = menu?.querySelector<HTMLElement>("[data-menu-panel]");
