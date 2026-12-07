@@ -19,6 +19,6 @@
 
 - [Home](https://esquo.app/): features, how it works, FAQ
 - [Compare](https://esquo.app/compare): Esquo vs hosted AI design tools
-- [Download](https://github.com/Luca-Sordetti/esquo/releases/latest): latest macOS and Windows builds
+- [Download](https://esquo.app/download): latest macOS and Windows installers and every previous version
 - [Source code](https://github.com/Luca-Sordetti/esquo)
 - [Changelog](https://github.com/Luca-Sordetti/esquo/releases)

@@ -1,4 +1,5 @@
 ---
+import Platform from "../Platform.astro";
 import EditorPreview from "../EditorPreview";
 ---
 
@@ -252,7 +253,7 @@ import EditorPreview from "../EditorPreview";
 		<div id="download" class="motion-enter [--delay:320ms] mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
 			<a
 				class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-				href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+				href="/download"
 			>
 				<svg
 					class="size-5"
@@ -266,7 +267,9 @@ import EditorPreview from "../EditorPreview";
 				>
 					<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
 				</svg>
-				<span>Download for macOS</span>
+				<span>
+					Download for <Platform />
+				</span>
 			</a>
 			<a
 				class="inline-flex h-12 items-center justify-center rounded-full border border-field bg-surface px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
@@ -278,9 +281,9 @@ import EditorPreview from "../EditorPreview";
 		<p class="motion-enter [--delay:380ms] mt-5 text-sm text-ink-muted">
 			<a
 				class="rounded-sm font-medium text-ink underline underline-offset-2 transition-colors duration-150 hover:text-selected-ink focus-visible:outline-2 focus-visible:outline-blue"
-				href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+				href="/download"
 			>
-				Also for Windows
+				Also for <Platform other />
 			</a>
 			<span> · Free and open source · No account or API key</span>
 		</p>

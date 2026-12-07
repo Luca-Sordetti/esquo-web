@@ -1,4 +1,5 @@
 ---
+import Platform from "./Platform.astro";
 import Logo from "./Logo.astro";
 ---
 
@@ -74,9 +75,11 @@ import Logo from "./Logo.astro";
 			</a>
 			<a
 				class="hidden h-10 items-center rounded-full bg-blue-hover px-5 text-sm font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue md:inline-flex"
-				href="/#download"
+				href="/download"
 			>
-				Download for macOS
+				<span>
+					Download for <Platform />
+				</span>
 			</a>
 			<details class="mobile-menu group lg:hidden" data-menu>
 				<summary
@@ -237,9 +240,11 @@ import Logo from "./Logo.astro";
 					<div class="mt-auto flex flex-col gap-3 pt-8">
 						<a
 							class="menu-item [--i:6] inline-flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98]"
-							href="/#download"
+							href="/download"
 						>
-							Download for macOS
+							<span>
+								Download for <Platform />
+							</span>
 						</a>
 						<a
 							class="menu-item [--i:7] inline-flex h-12 items-center justify-center gap-2 rounded-full border border-field px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover"

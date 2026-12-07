@@ -2,6 +2,7 @@
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "tailwindcss";
 
+@custom-variant windows (&:where([data-platform="windows"] *));
 @custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
 
 @theme {

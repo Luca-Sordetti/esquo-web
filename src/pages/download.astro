@@ -1,0 +1,343 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { application, organization } from "../data/schema";
+import { latest, releases, repo } from "../data/releases";
+
+const formatDate = (date: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(date));
+const formatSize = (size: number) => `${(size / 1e6).toFixed(1)}\u00a0MB`;
+
+const fallback = { url: `${repo}/releases/latest`, size: 0 };
+
+const platforms = [
+	{
+		name: "macOS",
+		icon: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701",
+		builds: [
+			{ label: "Apple Silicon", detail: "M1 and later, .dmg", download: latest?.mac ?? fallback },
+			{ label: "Intel", detail: "x64", download: undefined },
+		],
+	},
+	{
+		name: "Windows",
+		icon: "M0 0h11.377v11.372H0Zm12.623 0H24v11.372H12.623ZM0 12.623h11.377V24H0Zm12.623 0H24V24H12.623",
+		builds: [
+			{ label: "x64", detail: "Windows 10 and 11, installer", download: latest?.windows ?? fallback },
+			{ label: "ARM64", detail: "Snapdragon and other ARM PCs", download: undefined },
+		],
+	},
+	{
+		name: "Linux",
+		icon: "",
+		builds: [
+			{ label: "AppImage", detail: "x64", download: undefined },
+			{ label: "Debian package", detail: "x64, .deb", download: undefined },
+		],
+	},
+];
+
+const executable = "/Applications/Esquo.app/Contents/MacOS/esquo";
+const server = { command: executable, args: ["--mcp"] };
+const agents = [
+	{ name: "Claude Code", detail: "Terminal command", command: `claude mcp add --scope user esquo -- "${executable}" --mcp` },
+	{ name: "Codex", detail: "Terminal command", command: `codex mcp add esquo -- "${executable}" --mcp` },
+	{
+		name: "Cursor",
+		detail: "One-click install",
+		href: `cursor://anysphere.cursor-deeplink/mcp/install?name=esquo&config=${Buffer.from(JSON.stringify(server)).toString("base64")}`,
+	},
+	{
+		name: "VS Code",
+		detail: "One-click install",
+		href: `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: "esquo", ...server }))}`,
+	},
+];
+const config = JSON.stringify({ mcpServers: { esquo: server } }, null, 2);
+---
+
+<Layout
+	title="Download Esquo for macOS and Windows"
+	description="Download the free Esquo desktop app for macOS and Windows, connect your coding agents, and get any previous version."
+	schema={[
+		organization,
+		application,
+		{
+			"@type": "BreadcrumbList",
+			itemListElement: [
+				{ "@type": "ListItem", position: 1, name: "Esquo", item: "https://esquo.app/" },
+				{ "@type": "ListItem", position: 2, name: "Download", item: "https://esquo.app/download" },
+			],
+		},
+	]}
+>
+	<div class="flex min-h-screen w-full flex-col bg-surface font-ui text-ink antialiased">
+		<Nav />
+		<main class="flex flex-col">
+			<section data-no-reveal class="relative isolate overflow-clip pt-32 pb-12 md:pt-40 md:pb-16" aria-labelledby="dl-h1">
+				<div
+					class="motion-dots pointer-events-none absolute inset-0 -z-10 text-ink/15 bg-[radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_80%_75%_at_50%_35%,black_40%,transparent_85%)]"
+					aria-hidden="true"
+				></div>
+				<div class="mx-auto flex max-w-6xl flex-col items-center px-5 text-center md:px-6">
+					<p class="motion-enter [--delay:0ms] text-sm font-medium text-selected-ink">Download</p>
+					<h1 id="dl-h1" class="motion-enter [--delay:80ms] mt-3 text-4xl font-semibold tracking-tight text-balance md:text-6xl">
+						Get Esquo
+					</h1>
+					<p class="motion-enter [--delay:160ms] mt-5 max-w-2xl text-lg leading-8 text-ink-muted text-pretty">
+						Free and open source. Bring the Claude Code, Codex, opencode or Gemini CLI you already use.
+					</p>
+					{latest && (
+						<p class="motion-enter [--delay:240ms] mt-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-ink-muted">
+							<span class="size-1.5 rounded-full bg-success" />
+							<span>
+								Version {latest.version} · {formatDate(latest.date)}
+							</span>
+						</p>
+					)}
+				</div>
+			</section>
+
+			<section class="pb-16 md:pb-24" aria-labelledby="dl-desktop-h">
+				<div class="mx-auto max-w-6xl px-5 md:px-6">
+					<h2 id="dl-desktop-h" class="text-2xl font-semibold tracking-tight md:text-3xl">
+						Desktop app
+					</h2>
+					<p class="mt-2 text-base text-ink-muted">The full canvas, running on your machine.</p>
+					<div class="mt-8 grid gap-4 md:grid-cols-3">
+						{platforms.map((platform) => (
+							<article
+								class:list={[
+									"flex flex-col rounded-2xl border border-line bg-surface p-6",
+									platform.name === "Windows" && "windows:order-first",
+								]}
+							>
+								<div class="flex items-center gap-3">
+									<span class="flex size-10 items-center justify-center rounded-xl border border-line bg-hover">
+										{platform.icon ? (
+											<svg class="size-5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+												<path d={platform.icon} />
+											</svg>
+										) : (
+											<svg
+												class="size-5"
+												aria-hidden="true"
+												fill="none"
+												stroke="currentColor"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="1.7"
+												viewBox="0 0 24 24"
+											>
+												<path d="M4 5.5h16v13H4zM7.5 10l2.5 2-2.5 2M12.5 14.5h4" />
+											</svg>
+										)}
+									</span>
+									<h3 class="text-lg font-semibold">{platform.name}</h3>
+								</div>
+								<ul class="mt-6 flex flex-1 flex-col divide-y divide-line border-t border-line">
+									{platform.builds.map((build) => (
+										<li class="flex items-center justify-between gap-4 py-4">
+											<div class="min-w-0">
+												<p class="text-ui font-medium">{build.label}</p>
+												<p class="mt-0.5 text-sm text-ink-muted">
+													{build.download?.size ? `${build.detail} · ${formatSize(build.download.size)}` : build.detail}
+												</p>
+											</div>
+											{build.download ? (
+												<a
+													class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-blue-hover px-4 text-sm font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+													href={build.download.url}
+													download
+													aria-label={`Download Esquo for ${platform.name} ${build.label}`}
+												>
+													<svg
+														class="size-4"
+														aria-hidden="true"
+														fill="none"
+														stroke="currentColor"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														stroke-width="1.9"
+														viewBox="0 0 24 24"
+													>
+														<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" />
+													</svg>
+													<span>Download</span>
+												</a>
+											) : (
+												<span class="inline-flex h-9 shrink-0 items-center rounded-full border border-line px-4 text-sm font-medium text-ink-muted">
+													Coming soon
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="border-t border-line py-16 md:py-24" aria-labelledby="dl-agents-h">
+				<div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:px-6">
+					<div>
+						<h2 id="dl-agents-h" class="text-2xl font-semibold tracking-tight md:text-3xl">
+							Connect your agents
+						</h2>
+						<p class="mt-3 text-base leading-7 text-ink-muted text-pretty">
+							Let Claude Code or Codex read your designs from any repository: frames as HTML and Tailwind, screenshots, computed styles and
+							assets. Esquo must be running. On Windows, copy the command from Settings › Connect agents in the app.
+						</p>
+					</div>
+					<div class="flex min-w-0 flex-col gap-3">
+						<ul class="grid gap-3 sm:grid-cols-2">
+							{agents.map((agent) => (
+								<li class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4">
+									<div class="min-w-0">
+										<h3 class="text-ui font-medium">{agent.name}</h3>
+										<p class="mt-0.5 text-sm text-ink-muted">{agent.detail}</p>
+									</div>
+									{agent.href ? (
+										<a
+											class="inline-flex h-9 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-medium text-surface transition-[filter,transform] duration-150 ease-out hover:brightness-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+											href={agent.href}
+										>
+											Add
+										</a>
+									) : (
+										<button
+											class="inline-flex h-9 shrink-0 items-center rounded-full border border-line px-4 text-sm font-medium text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue"
+											type="button"
+											data-copy={agent.command}
+											aria-label={`Copy the ${agent.name} command`}
+										>
+											<span data-copy-label>Copy</span>
+										</button>
+									)}
+								</li>
+							))}
+						</ul>
+						<details class="group rounded-2xl border border-line bg-surface">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-ui font-medium [&::-webkit-details-marker]:hidden">
+								<span>Other MCP clients</span>
+								<svg
+									class="size-4 text-ink-muted transition-transform duration-200 ease-out group-open:rotate-180"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="1.9"
+									viewBox="0 0 24 24"
+								>
+									<path d="m6 9 6 6 6-6"></path>
+								</svg>
+							</summary>
+							<div class="relative px-4 pb-4">
+								<pre class="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl bg-hover p-4 font-mono text-sm leading-6 text-ink">{config}</pre>
+								<button
+									class="absolute bottom-7 right-7 inline-flex h-8 items-center rounded-full border border-line bg-surface px-3 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
+									type="button"
+									data-copy={config}
+									aria-label="Copy the MCP configuration"
+								>
+									<span data-copy-label>Copy</span>
+								</button>
+							</div>
+						</details>
+					</div>
+				</div>
+			</section>
+
+			<section class="border-t border-line py-16 md:py-24" aria-labelledby="dl-versions-h">
+				<div class="mx-auto max-w-6xl px-5 md:px-6">
+					<div class="flex flex-wrap items-end justify-between gap-4">
+						<div>
+							<h2 id="dl-versions-h" class="text-2xl font-semibold tracking-tight md:text-3xl">
+								All versions
+							</h2>
+							<p class="mt-2 text-base text-ink-muted">Every release, with its installers and notes.</p>
+						</div>
+						<a
+							class="group inline-flex h-10 items-center gap-1.5 text-base font-medium text-ink transition-colors duration-150 ease-out hover:text-blue-hover"
+							href={`${repo}/releases`}
+						>
+							<span>Changelog on GitHub</span>
+							<svg
+								class="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
+								aria-hidden="true"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="1.9"
+								viewBox="0 0 24 24"
+							>
+								<path d="M5 12h14M13 6l6 6-6 6"></path>
+							</svg>
+						</a>
+					</div>
+					<ul class="mt-8 divide-y divide-line border-t border-line">
+						{releases.map((release, index) => (
+							<li class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 py-4 md:grid-cols-[10rem_1fr_auto]">
+								<div class="flex items-center gap-2">
+									<span class="font-mono text-ui font-medium">v{release.version}</span>
+									{index === 0 && <span class="rounded-full bg-selected px-2 py-0.5 text-xs font-medium text-selected-ink">Latest</span>}
+								</div>
+								<time class="text-sm text-ink-muted" datetime={release.date}>
+									{formatDate(release.date)}
+								</time>
+								<div class="col-span-2 flex flex-wrap items-center gap-2 md:col-span-1">
+									{release.mac && (
+										<a
+											class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
+											href={release.mac.url}
+											download
+											aria-label={`Download version ${release.version} for macOS`}
+										>
+											macOS
+											<span class="text-ink-muted">{formatSize(release.mac.size)}</span>
+										</a>
+									)}
+									{release.windows && (
+										<a
+											class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
+											href={release.windows.url}
+											download
+											aria-label={`Download version ${release.version} for Windows`}
+										>
+											Windows
+											<span class="text-ink-muted">{formatSize(release.windows.size)}</span>
+										</a>
+									)}
+									<a
+										class="inline-flex h-8 items-center px-2 text-sm font-medium text-blue-hover hover:underline focus-visible:outline-2 focus-visible:outline-blue"
+										href={release.notes}
+										aria-label={`Release notes for version ${release.version}`}
+									>
+										Notes
+									</a>
+								</div>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</div>
+</Layout>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+		button.addEventListener("click", async () => {
+			const label = button.querySelector("[data-copy-label]");
+			await navigator.clipboard.writeText(button.dataset.copy ?? "");
+			if (!label) return;
+			const text = label.textContent;
+			label.textContent = "Copied";
+			window.setTimeout(() => (label.textContent = text), 1600);
+		});
+	}
+</script>

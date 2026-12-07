@@ -1,3 +1,7 @@
+---
+import Platform from "../Platform.astro";
+---
+
 <section class="relative isolate overflow-clip bg-hover py-20 md:py-32" aria-labelledby="get-h">
 	<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
 		<div class="motion-dots absolute inset-0 bg-[radial-gradient(var(--color-ink-muted)_1px,transparent_1px)] bg-size-[24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,black_30%,transparent_90%)]"></div>
@@ -105,7 +109,7 @@
 		<div class="mt-10 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
 			<a
 				class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[color,background-color,transform] duration-150 ease-out hover:bg-selected-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue active:scale-[0.98] motion-reduce:transition-none"
-				href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+				href="/download"
 			>
 				<svg
 					class="size-5"
@@ -119,18 +123,22 @@
 				>
 					<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
 				</svg>
-				<span>Download for macOS</span>
+				<span>
+					Download for <Platform />
+				</span>
 			</a>
 			<a
 				class="inline-flex h-12 items-center justify-center rounded-full border border-field bg-surface px-6 text-base font-medium text-ink transition-[color,background-color,transform] duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue active:scale-[0.98] motion-reduce:transition-none"
-				href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+				href="/download"
 			>
-				Download for Windows
+				<span>
+					Download for <Platform other />
+				</span>
 			</a>
 		</div>
 		<a
 			class="group mt-6 inline-flex h-10 items-center gap-1.5 text-base font-medium text-ink transition-colors duration-150 ease-out hover:text-blue-hover"
-			href="https://github.com/Luca-Sordetti/esquo/releases"
+			href="/download"
 		>
 			<span>Other platforms and releases</span>
 			<svg

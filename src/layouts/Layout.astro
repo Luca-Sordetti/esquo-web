@@ -44,6 +44,7 @@ const image = new URL("/og.png", Astro.site);
 		{schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": schema })} />}
 		<script is:inline>
 			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+			if (/^win/i.test(navigator.userAgentData?.platform ?? navigator.platform)) document.documentElement.dataset.platform = "windows";
 		</script>
 	</head>
 	<body>

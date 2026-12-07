@@ -1,0 +1,15 @@
+---
+const { other = false } = Astro.props as { other?: boolean };
+---
+
+{other ? (
+	<>
+		<span class="windows:hidden">Windows</span>
+		<span class="hidden windows:inline">macOS</span>
+	</>
+) : (
+	<>
+		<span class="windows:hidden">macOS</span>
+		<span class="hidden windows:inline">Windows</span>
+	</>
+)}

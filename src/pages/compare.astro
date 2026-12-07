@@ -1,4 +1,5 @@
 ---
+import Platform from "../components/Platform.astro";
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -43,7 +44,7 @@ import { application, organization } from "../data/schema";
 					<div class="motion-enter [--delay:240ms] mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 						<a
 							class="flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-							href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+							href="/download"
 						>
 							<svg
 								class="size-4.5"
@@ -57,7 +58,9 @@ import { application, organization } from "../data/schema";
 							>
 								<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
 							</svg>
-							<span>Download for macOS</span>
+							<span>
+								Download for <Platform />
+							</span>
 						</a>
 						<a
 							class="flex h-12 items-center justify-center rounded-full border border-line px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-hover focus-visible:outline-2 focus-visible:outline-blue"
@@ -1721,9 +1724,11 @@ import { application, organization } from "../data/schema";
 							</ul>
 							<a
 								class="mt-auto flex h-11 items-center justify-center rounded-full bg-blue-hover px-5 text-ui font-medium text-on-accent transition-[filter] duration-150 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-								href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+								href="/download"
 							>
-								Download for macOS
+								<span>
+									Download for <Platform />
+								</span>
 							</a>
 						</article>
 						<article class="flex flex-col rounded-2xl border border-line bg-surface p-6 md:p-8">
@@ -1776,7 +1781,7 @@ import { application, organization } from "../data/schema";
 						<p class="mt-4 max-w-xl text-base leading-7 text-ink">Free and open source, for macOS and Windows. No account or API key.</p>
 						<a
 							class="mt-8 flex h-12 items-center justify-center gap-2 rounded-full bg-blue-hover px-6 text-base font-medium text-on-accent transition-[filter,transform] duration-150 ease-out hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-							href="https://github.com/Luca-Sordetti/esquo/releases/latest"
+							href="/download"
 						>
 							<svg
 								class="size-4.5"
@@ -1790,7 +1795,9 @@ import { application, organization } from "../data/schema";
 							>
 								<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path>
 							</svg>
-							<span>Download for macOS</span>
+							<span>
+								Download for <Platform />
+							</span>
 						</a>
 					</div>
 					<p class="mt-6 text-center text-caption text-ink-muted">

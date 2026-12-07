@@ -30,7 +30,7 @@ export const application = {
 	image: `${site}/og.png`,
 	applicationCategory: "DesignApplication",
 	operatingSystem: "macOS, Windows",
-	downloadUrl: `${repo}/releases/latest`,
+	downloadUrl: "https://esquo.app/download",
 	releaseNotes: `${repo}/releases`,
 	license: "https://opensource.org/licenses/MIT",
 	isAccessibleForFree: true,
